@@ -16,6 +16,8 @@ On desktop, double tap Shift to search across tasks, projects, collections, entr
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
 
+New and existing tasks use the same single-column editor on desktop and mobile: project, column, due date, priority, recurrence, and tags sit above the rich-text editor. The properties area scrolls when needed to leave room for writing, and the save button stays above the mobile keyboard. Changes save automatically, and Save and close saves any remaining edits before returning to the list.
+
 <img src="screenshots/inbox.png" alt="MindList task inbox" width="760">
 
 ### Projects
