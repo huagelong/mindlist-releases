@@ -1031,6 +1031,10 @@ jobs:
           python-version: '3.12'
       - name: Install R2 upload dependency
         run: python -m pip install boto3==1.44.15
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Upload and verify immutable R2 installers
         run: python release-repository/.github/scripts/publish_r2.py upload
       - name: Publish GitHub Release

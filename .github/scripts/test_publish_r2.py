@@ -91,6 +91,28 @@ class PublishTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'must use R2 Standard'):
             release.upload(self.files, self.payload)
 
+    def test_apk_signer_metadata_is_included_in_the_pending_manifest(self):
+        next(self.files.iterdir()).rename(self.files / 'MindList-test.apk')
+        with patch.object(release, 'apk_signing_certificate', return_value='c' * 64) as signer:
+            release.upload(self.files, self.payload)
+        signer.assert_called_once()
+        artifacts = json.loads(self.payload.read_text(encoding='utf-8'))['artifacts']
+        self.assertEqual(next(item for item in artifacts if item['name'].endswith('.apk'))['signingCertificateSha256'], 'c' * 64)
+        self.assertTrue(all('signingCertificateSha256' not in item for item in artifacts if not item['name'].endswith('.apk')))
+
+    def test_apk_signature_verification_rejects_invalid_or_multiple_signers(self):
+        sdk = self.root / 'sdk'
+        jar = sdk / 'build-tools/36.0.0/lib/apksigner.jar'
+        jar.parent.mkdir(parents=True)
+        jar.touch()
+        with patch.dict(os.environ, {'ANDROID_HOME': str(sdk)}), patch.object(release.subprocess, 'run') as run:
+            run.return_value.stdout = 'Signer #1 certificate SHA-256 digest: ' + 'A' * 64 + '\n'
+            self.assertEqual(release.apk_signing_certificate(self.root / 'test.apk'), 'a' * 64)
+            self.assertTrue(run.call_args.kwargs['check'])
+            run.return_value.stdout += 'Signer #2 certificate SHA-256 digest: ' + 'B' * 64 + '\n'
+            with self.assertRaisesRegex(ValueError, 'one verified APK signer'):
+                release.apk_signing_certificate(self.root / 'test.apk')
+
     def test_register_uses_scoped_endpoint_and_deletes_every_retired_page(self):
         self.payload.write_text('{}')
         result = io.BytesIO(json.dumps({'id': '2.0.0-100', 'keep': ['2.0.0-100'], 'remove': ['1.0.0-1']}).encode())

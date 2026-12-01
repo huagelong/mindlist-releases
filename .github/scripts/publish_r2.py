@@ -6,6 +6,7 @@ import mimetypes
 import os
 from pathlib import Path
 import re
+import subprocess
 import urllib.request
 
 
@@ -23,6 +24,23 @@ def sha256(path):
         for block in iter(lambda: source.read(1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
+
+
+def apk_signing_certificate(path):
+    sdk = os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROOT')
+    jars = list(Path(sdk).glob('build-tools/*/lib/apksigner.jar')) if sdk else []
+    if not jars:
+        raise RuntimeError('Android build-tools are required to verify APK update compatibility')
+    jar = max(jars, key=lambda item: tuple(int(n) for n in re.findall(r'\d+', item.parents[1].name)))
+    java_home = os.environ.get('JAVA_HOME')
+    java = str(Path(java_home) / 'bin' / ('java.exe' if os.name == 'nt' else 'java')) if java_home else 'java'
+    result = subprocess.run([java, '-jar', str(jar), 'verify', '--print-certs', str(path)],
+                            check=True, capture_output=True, text=True, timeout=60)
+    certificates = re.findall(r'^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$',
+                              result.stdout, re.MULTILINE)
+    if len(certificates) != 1:
+        raise ValueError('Expected one verified APK signer')
+    return certificates[0].lower()
 
 
 def upload(directory, payload_path):
@@ -67,7 +85,10 @@ def upload(directory, payload_path):
             raise ValueError(f'R2 verification failed: {path.name}')
         if head.get('StorageClass', 'STANDARD') != 'STANDARD':
             raise ValueError(f'Installer must use R2 Standard storage: {path.name}')
-        artifacts.append({'name': path.name, 'url': f'{origin}/{key}', 'size': size, 'sha256': digest})
+        artifact = {'name': path.name, 'url': f'{origin}/{key}', 'size': size, 'sha256': digest}
+        if path.suffix == '.apk':
+            artifact['signingCertificateSha256'] = apk_signing_certificate(path)
+        artifacts.append(artifact)
     payload = {'version': version, 'buildNumber': build, 'sourceSha': os.environ['SOURCE_SHA'],
                'releaseNotes': notes, 'artifacts': artifacts}
     Path(payload_path).write_text(json.dumps(payload, ensure_ascii=False), encoding='utf-8')

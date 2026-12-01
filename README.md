@@ -114,11 +114,15 @@ Google Play is also coming soon. The website downloads the release confirmed in 
 
 Use the official website or release page to download MindList. Windows, macOS and Linux show the update notes, download the matching package, verify its size and SHA256, then install and restart. This requires a client with the new updater. Native upgrades still need testing on all three systems.
 
+The update dashboard has three tabs: **PC + standard Android**, **App Store**, and **Google Play**. Configure store versions and notes separately, and enable them once the store release is available. Android clients with an available Play Store show the notes and open Google Play to update. Play installations keep using the store if it becomes unavailable; other Android installations use the confirmed APK release.
+
+If Play cannot open, a website download is offered only to non-Play installations whose signature matches a compatible newer APK. This requires the new client and publisher. Store rollout and device upgrades still need verification.
+
 ## Publishing
 
 Maintainers run **Build and publish MindList** from this repository's Actions tab with a `vX.Y.Z` tag already pushed to the private `huagelong/mindlist` repository. The workflow checks that the tag belongs to its `main` branch, builds every supported platform, uploads the final packages to a draft Release, and uploads all 15 verified packages to a dedicated R2 bucket. It then publishes the GitHub Release and submits a pending version to the admin dashboard. Links, version, build number and initial notes are filled automatically. Review or edit the notes and choose **Confirm publication** to update the website and clients. Saving notes alone keeps them private until confirmation.
 
-Google Play internal test bundles are built in the private `huagelong/mindlist` repository. This public repository does not run Play test builds or retain their build logs. The signed AAB remains available to maintainers as an artifact of the private workflow for seven days and is uploaded only to Play Console's internal testing track.
+Google Play internal test bundles are built locally from the private source repository with `tool/build_play_test_bundle.ps1`, using the original upload key. Maintainers upload the signed AAB to Play Console. This public repository does not build or publish Play test bundles.
 
 Repository secrets `MINDLIST_SOURCE_TOKEN` (read-only access to the private source repository), `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, and `ANDROID_KEY_PASSWORD` are required. Repository variable `ANDROID_KEY_ALIAS` is also required. R2 distribution also requires secrets `RELEASE_R2_ACCESS_KEY_ID`, `RELEASE_R2_SECRET_ACCESS_KEY`, `RELEASE_INGEST_TOKEN`, and variables `RELEASE_R2_ENDPOINT`, `RELEASE_R2_BUCKET`, `RELEASE_DOWNLOAD_ORIGIN`, `MINDLIST_RELEASE_API`. Configure the same ingestion token and download origin on the Worker and apply D1 migration `0044` before deployment. Use separate release buckets for staging and production. The workflow uses this repository's `GITHUB_TOKEN` to write the Release. Build caches and intermediate build artifacts are not retained; the Pages workflow uses a site artifact. Temporary build files are removed with the hosted runners. Published Release packages remain available for download.
 
