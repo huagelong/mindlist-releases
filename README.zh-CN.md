@@ -112,9 +112,9 @@ Windows、macOS 和 Linux 可以把本机保存位置改到自己选择的文件
 | Android | arm64-v8a、armeabi-v7a、x86_64 APK；多数手机使用 arm64-v8a |
 | iPhone / iPad | App Store 即将上线 |
 
-Google Play 也尚未上架。官网读取最新已发布版本，暂时无法加载安装包列表时，可通过发布页链接下载。
+Google Play 也尚未上架。官网使用后台已确认版本的 R2 下载地址，展示本次说明和历史记录；暂时无法加载安装包列表时，可通过 GitHub 发布页下载。
 
-请只从上面的页面下载。安装之后，可以在应用里检查更新；更新前会先确认安装包完整。
+请只从上面的页面下载。Windows、macOS 和 Linux 会显示更新说明，下载匹配的安装包，校验大小和 SHA256 后安装并重启。首次使用需先安装包含新更新代码的客户端；三系统真实升级仍待验收。
 
 Windows 安装程序按当前用户安装，通常不需要管理员权限。如果系统提示“未知发布者”，是因为安装包尚未购买商业代码签名证书。
 
@@ -122,8 +122,16 @@ Android 需要下载安装包后，按系统提示完成安装。
 
 ## 发布维护
 
-维护者先将 `vX.Y.Z` 标签推送到私有的 `huagelong/mindlist` 仓库，再在本仓库 Actions 页手动运行 **Build and publish MindList**，输入该标签。工作流会验证标签属于私有仓库 `main` 分支，构建各平台安装包，全部上传并核对后发布 Release 和更新元数据。
+维护者先将 `vX.Y.Z` 标签推送到私有的 `huagelong/mindlist` 仓库，再在本仓库 Actions 页手动运行 **Build and publish MindList**，输入该标签。工作流会验证标签属于私有仓库 `main` 分支，构建各平台安装包，全部核对后，将 15 个包上传到独立 R2 发布桶，发布 GitHub Release，再向后台提交待确认版本。链接、版本号、构建号和初始说明自动填写；管理员可编辑说明，点击“确认发布”才更新官网与客户端。“保存说明”只保存草稿。
 
 Google Play 内部测试包在私有的 `huagelong/mindlist` 仓库构建。公开仓库不运行内测构建，也不保留构建日志。签名 AAB 由私有工作流作为 artifact 保留 7 天，只上传到 Play Console 的内部测试轨道。
 
-本仓库需要配置只读私有源码令牌 `MINDLIST_SOURCE_TOKEN`，Android 签名 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_PASSWORD`，以及变量 `ANDROID_KEY_ALIAS`。Sentry 配置可选。Release 和元数据由本仓库的 `GITHUB_TOKEN` 写入。工作流不保留构建缓存和中间构建产物；Pages 工作流会使用站点 artifact。托管 runner 结束后清理临时构建文件，正式发布的安装包继续提供下载。
+本仓库需要配置只读私有源码令牌 `MINDLIST_SOURCE_TOKEN`，Android 签名 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_PASSWORD`，以及变量 `ANDROID_KEY_ALIAS`。Sentry 配置可选。R2 分发还需 Secrets `RELEASE_R2_ACCESS_KEY_ID`、`RELEASE_R2_SECRET_ACCESS_KEY`、`RELEASE_INGEST_TOKEN`，以及变量 `RELEASE_R2_ENDPOINT`、`RELEASE_R2_BUCKET`、`RELEASE_DOWNLOAD_ORIGIN`、`MINDLIST_RELEASE_API`。Worker 配置相同的发布凭据和下载域名，部署前应用 D1 `0044` 迁移。staging 与 production 使用独立发布桶。Release 由本仓库的 `GITHUB_TOKEN` 写入。工作流不保留构建缓存和中间构建产物；Pages 工作流会使用站点 artifact。托管 runner 结束后清理临时构建文件，正式发布的安装包继续提供下载。
+
+R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R2 不删除 GitHub 安装包和历史说明。不生成各端固定最新安装包链接，也不再生成 Pages `latest.json`。初始说明取自私有源码的提交标题，重试不会覆盖后台手工修改的说明；官网展示最近 50 条已确认记录。
+
+安装包使用 R2 Standard 和自定义 HTTPS 下载域名。上传时显式指定 Standard，并设置一年不可变缓存头。正式与测试环境的独立发布桶、下载域名已创建，四项正式仓库变量已配置。缓存规则已启用，只匹配两个下载域名的 `/releases/` 路径，遵循源站缓存期限，HTTP 错误响应不缓存。两环境六种安装包后缀的小型测试文件均命中缓存，断点下载检查通过；发布 Secrets 和 Worker 配置尚未完成。
+
+2026-12-01 复查：缓存规则仍启用，12 个小型测试文件重新验证通过。GitHub 三个发布 Secrets、两套 Worker 的发布配置和 D1 新发布表仍缺失，自动登记后台的链路尚不能运行。当前 Free 套餐的单文件缓存上限为 512 MB，现有最大安装包约 89 MB；真实安装包缓存尚待验收。R2 输出流量免费，存储和读写操作仍按用量计费。
+
+新发布流程目前已在本地实现，尚需部署、配置发布凭据，并验证真实 Actions/R2 发布及三系统升级。旧平台更新配置不会转换为安装包清单，首次部署需协调第一次构建和后台确认。
