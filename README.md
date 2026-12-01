@@ -42,6 +42,8 @@ Switch between a collection board, a cross-collection list sorted by recent upda
 
 <img src="screenshots/collections.png" alt="MindList collections" width="760">
 
+On mobile, tap tabs or swipe left and right to switch between Today and Calendar, focus modes, task and note tags, archived tasks and projects, or media types. Tabs stop at either end. Swiping inside the calendar changes the week or month; swipe across the Today / Calendar tabs or the calendar toolbar to switch pages. Project boards and collection boards also support swiping between columns on narrow screens.
+
 ### Calendar
 
 Put deadlines and next steps on the calendar and see your plans by month. You can also copy a summary of what you completed this week.
