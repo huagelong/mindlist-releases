@@ -261,21 +261,6 @@ jobs:
           flutter build apk --release --split-per-abi
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
-      - name: Upload Sentry symbols
-        shell: bash
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
-          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
-          SENTRY_RELEASE: ${{ needs.verify.outputs.version_name }}
-          SENTRY_DIST: ${{ needs.verify.outputs.build_number }}
-        run: |
-          set -euo pipefail
-          if [[ -z "${SENTRY_AUTH_TOKEN:-}" || -z "${SENTRY_ORG:-}" || -z "${SENTRY_PROJECT:-}" ]]; then
-            echo "Sentry credentials not configured; skipping symbol upload." >&2
-            exit 0
-          fi
-          dart run sentry_dart_plugin
       - name: Prepare Android artifacts
         shell: bash
         run: |
@@ -339,6 +324,7 @@ jobs:
     needs: verify
     runs-on: ${{ matrix.runner }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - arch: x64
@@ -399,22 +385,6 @@ jobs:
       - name: Verify Windows binary architecture
         shell: pwsh
         run: ./tool/verify_windows_bundle.ps1 -Bundle "build\windows\${{ matrix.arch }}\runner\Release" -Architecture '${{ matrix.arch }}'
-      - name: Upload Sentry symbols
-        shell: pwsh
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
-          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
-          SENTRY_RELEASE: ${{ needs.verify.outputs.version_name }}
-          SENTRY_DIST: ${{ needs.verify.outputs.build_number }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:SENTRY_AUTH_TOKEN) -or
-              [string]::IsNullOrWhiteSpace($env:SENTRY_ORG) -or
-              [string]::IsNullOrWhiteSpace($env:SENTRY_PROJECT)) {
-            Write-Host 'Sentry credentials not configured; skipping symbol upload.'
-            exit 0
-          }
-          dart run sentry_dart_plugin
       - name: Install Inno Setup
         shell: pwsh
         run: choco install innosetup --no-progress --yes
@@ -474,6 +444,7 @@ jobs:
     needs: verify
     runs-on: macos-15
     strategy:
+      fail-fast: false
       matrix:
         include:
           - arch: x64
@@ -559,13 +530,23 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ env.RELEASE_REPOSITORY }}
+          ref: ${{ github.sha }}
+          path: release-repository
       - run: flutter pub get
+      - name: Restore pinned iOS ONNX Runtime framework
+        run: python3 release-repository/.github/scripts/install_onnxruntime.py ios
       - name: Compile iOS with subscription products
         run: >-
           flutter build ios --release --no-codesign
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
-      - run: test -d build/ios/iphoneos/Runner.app
+      - name: Verify iOS app and ONNX Runtime entry point
+        run: |
+          test -d build/ios/iphoneos/Runner.app
+          nm -g build/ios/iphoneos/Runner.app/Runner | grep ' _OrtGetApiBase$'
 
   linux:
     name: Linux AppImage
@@ -681,6 +662,11 @@ jobs:
           ref: ${{ needs.verify.outputs.source_sha }}
           token: ${{ secrets.MINDLIST_SOURCE_TOKEN }}
           persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ env.RELEASE_REPOSITORY }}
+          ref: ${{ github.sha }}
+          path: release-repository
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
@@ -702,16 +688,7 @@ jobs:
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Install ARM64 ONNX Runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive="$RUNNER_TEMP/onnxruntime-linux-aarch64-1.15.1.tgz"
-          curl --fail --location --output "$archive" \
-            https://github.com/microsoft/onnxruntime/releases/download/v1.15.1/onnxruntime-linux-aarch64-1.15.1.tgz
-          echo "85272e75d8dd841138de4b774a9672ea93c1be108d96038c6c34a62d7f976aee  $archive" | sha256sum --check --strict
-          tar -xzf "$archive" -C "$RUNNER_TEMP"
-          cp "$RUNNER_TEMP/onnxruntime-linux-aarch64-1.15.1/lib/libonnxruntime.so.1.15.1" \
-            build/linux/arm64/release/bundle/lib/libonnxruntime.so.1.15.1
+        run: python3 release-repository/.github/scripts/install_onnxruntime.py linux-arm64
       - name: Use system xclip for Linux ARM64 clipboard
         run: |
           install -m 755 linux/packaging/xclip-wrapper.sh \

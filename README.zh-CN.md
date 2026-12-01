@@ -126,7 +126,7 @@ Android 需要下载安装包后，按系统提示完成安装。
 
 Google Play 内部测试包在私有的 `huagelong/mindlist` 仓库构建。公开仓库不运行内测构建，也不保留构建日志。签名 AAB 由私有工作流作为 artifact 保留 7 天，只上传到 Play Console 的内部测试轨道。
 
-本仓库需要配置只读私有源码令牌 `MINDLIST_SOURCE_TOKEN`，Android 签名 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_PASSWORD`，以及变量 `ANDROID_KEY_ALIAS`。Sentry 配置可选。R2 分发还需 Secrets `RELEASE_R2_ACCESS_KEY_ID`、`RELEASE_R2_SECRET_ACCESS_KEY`、`RELEASE_INGEST_TOKEN`，以及变量 `RELEASE_R2_ENDPOINT`、`RELEASE_R2_BUCKET`、`RELEASE_DOWNLOAD_ORIGIN`、`MINDLIST_RELEASE_API`。Worker 配置相同的发布凭据和下载域名，部署前应用 D1 `0044` 迁移。staging 与 production 使用独立发布桶。Release 由本仓库的 `GITHUB_TOKEN` 写入。工作流不保留构建缓存和中间构建产物；Pages 工作流会使用站点 artifact。托管 runner 结束后清理临时构建文件，正式发布的安装包继续提供下载。
+本仓库需要配置只读私有源码令牌 `MINDLIST_SOURCE_TOKEN`，Android 签名 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_PASSWORD`，以及变量 `ANDROID_KEY_ALIAS`。R2 分发还需 Secrets `RELEASE_R2_ACCESS_KEY_ID`、`RELEASE_R2_SECRET_ACCESS_KEY`、`RELEASE_INGEST_TOKEN`，以及变量 `RELEASE_R2_ENDPOINT`、`RELEASE_R2_BUCKET`、`RELEASE_DOWNLOAD_ORIGIN`、`MINDLIST_RELEASE_API`。Worker 配置相同的发布凭据和下载域名，部署前应用 D1 `0044` 迁移。staging 与 production 使用独立发布桶。Release 由本仓库的 `GITHUB_TOKEN` 写入。工作流不保留构建缓存和中间构建产物；Pages 工作流会使用站点 artifact。托管 runner 结束后清理临时构建文件，正式发布的安装包继续提供下载。
 
 R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R2 不删除 GitHub 安装包和历史说明。不生成各端固定最新安装包链接，也不再生成 Pages `latest.json`。初始说明取自私有源码的提交标题，重试不会覆盖后台手工修改的说明；官网展示最近 50 条已确认记录。
 
@@ -134,4 +134,6 @@ R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R
 
 2026-12-01 复查：缓存规则仍启用，12 个小型测试文件重新验证通过。随后已确认 GitHub 三个发布 Secrets 和正式 Worker 配置存在，正式 D1 已应用 `0044`，新版发布后台已部署。本仓库的新工作流已推送到 `master`。当前只运行正式发布，无须先接通测试环境。Secret 的实际权限和值是否匹配，仍待首次真实 Actions 发布验证。当前 Free 套餐的单文件缓存上限为 512 MB，现有最大安装包约 89 MB；真实安装包缓存尚待验收。R2 输出流量免费，存储和读写操作仍按用量计费。
 
-尚需验证真实 Actions/R2 发布及三系统升级。旧平台更新配置不会转换为安装包清单；首次 Actions 构建成功并在后台确认前，官网保留 GitHub 发布页入口，桌面端不提示新版本。源码 `dev` 还包含此前的同步格式升级，客户端发版等待该范围的单独确认。
+尚需验证真实 Actions/R2 发布及三系统升级。旧平台更新配置不会转换为安装包清单；首次 Actions 构建成功并在后台确认前，官网保留 GitHub 发布页入口，桌面端不提示新版本。2026-12-01 已明确确认一并发布现有源码 `dev`，包括此前的同步格式升级。初始说明以上一次已公开 GitHub Release 为起点，失败构建留下的标签不会漏掉尚未发布的改动。
+
+客户端已移除 Sentry，发布工作流也已删除对应符号上传。Linux ARM64 与 iOS 改用 Microsoft 官方 ONNX Runtime 1.15.1 NuGet 包，校验固定 SHA256，替代已失效的下载地址；iOS 编译后检查 C API 入口仍在应用中。
