@@ -80,6 +80,7 @@ def register(payload_path):
         raise ValueError('The release API must use HTTPS')
     request = urllib.request.Request(endpoint, data=Path(payload_path).read_bytes(), method='POST', headers={
         'Authorization': 'Bearer ' + os.environ['RELEASE_INGEST_TOKEN'], 'Content-Type': 'application/json',
+        'User-Agent': 'MindList-Release/1.0',
     })
     # Do not forward the release credential across a redirect.
     class NoRedirect(urllib.request.HTTPRedirectHandler):

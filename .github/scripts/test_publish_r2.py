@@ -99,6 +99,7 @@ class PublishTests(unittest.TestCase):
             release.register(self.payload)
             request = opener.return_value.open.call_args.args[0]
             self.assertEqual(request.full_url, 'https://app.example/api/mindlist/v1/releases/ingest')
+            self.assertEqual(request.get_header('User-agent'), 'MindList-Release/1.0')
         self.assertEqual(self.storage.deleted, ['releases/0.9.0-99/one.exe', 'releases/0.9.0-99/two.zip',
                                               'releases/1.0.0-1/one.exe', 'releases/1.0.0-1/two.zip'])
 

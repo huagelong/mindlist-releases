@@ -7,6 +7,11 @@ on:
         description: Release tag in the private MindList repository (vX.Y.Z)
         required: true
         type: string
+      resume_build_number:
+        description: Existing public Release build to resume R2/admin submission (leave empty for a new build)
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -19,6 +24,7 @@ concurrency:
 env:
   FLUTTER_VERSION: "3.44.3"
   RELEASE_TAG: ${{ inputs.tag }}
+  RESUME_BUILD_NUMBER: ${{ inputs.resume_build_number }}
   SOURCE_REPOSITORY: huagelong/mindlist
   RELEASE_REPOSITORY: huagelong/mindlist-releases
 
@@ -93,6 +99,13 @@ jobs:
           fi
           # This repository has its own run counter; start above existing Android version codes.
           build_number="$((2000 + GITHUB_RUN_NUMBER))"
+          if [[ -n "$RESUME_BUILD_NUMBER" ]]; then
+            if [[ ! "$RESUME_BUILD_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]; then
+              echo 'Resume build number must be a positive integer of at most 9 digits.' >&2
+              exit 1
+            fi
+            build_number="$RESUME_BUILD_NUMBER"
+          fi
           if [[ ! "$version_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Release tag must use vmajor.minor.patch, for example v1.0.6" >&2
             exit 1
@@ -111,6 +124,7 @@ jobs:
       - run: flutter test
 
   create_release:
+    if: ${{ inputs.resume_build_number == '' }}
     name: Create GitHub Release draft
     needs: verify
     runs-on: ubuntu-latest
@@ -189,6 +203,7 @@ jobs:
           fi
 
   android:
+    if: ${{ inputs.resume_build_number == '' }}
     name: Android signed APK
     needs: verify
     runs-on: ubuntu-latest
@@ -320,6 +335,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   windows:
+    if: ${{ inputs.resume_build_number == '' }}
     name: Windows ${{ matrix.arch }} installer and ZIP
     needs: verify
     runs-on: ${{ matrix.runner }}
@@ -440,6 +456,7 @@ jobs:
           }
 
   macos:
+    if: ${{ inputs.resume_build_number == '' }}
     name: macOS ad-hoc signed ${{ matrix.arch }} ZIP
     needs: verify
     runs-on: macos-15
@@ -512,6 +529,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   ios_compile:
+    if: ${{ inputs.resume_build_number == '' }}
     name: Verify iOS App Store build (unsigned)
     needs: verify
     runs-on: macos-15
@@ -549,6 +567,7 @@ jobs:
           nm -g build/ios/iphoneos/Runner.app/Runner | grep ' _OrtGetApiBase$'
 
   linux:
+    if: ${{ inputs.resume_build_number == '' }}
     name: Linux AppImage
     needs: verify
     runs-on: ubuntu-latest
@@ -650,6 +669,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   linux_arm64:
+    if: ${{ inputs.resume_build_number == '' }}
     name: Linux arm64 DEB and RPM
     needs: verify
     runs-on: ubuntu-24.04-arm
@@ -733,6 +753,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   linux_legacy:
+    if: ${{ inputs.resume_build_number == '' }}
     name: Linux legacy AppImage (glibc 2.31)
     needs: verify
     runs-on: ubuntu-latest
@@ -922,6 +943,13 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   publish:
+    if: >-
+      ${{ !cancelled() && needs.verify.result == 'success' &&
+          (inputs.resume_build_number != '' ||
+           (needs.create_release.result == 'success' && needs.android.result == 'success' &&
+            needs.windows.result == 'success' && needs.macos.result == 'success' &&
+            needs.ios_compile.result == 'success' && needs.linux.result == 'success' &&
+            needs.linux_arm64.result == 'success' && needs.linux_legacy.result == 'success')) }}
     name: Upload R2 and submit build for confirmation
     needs: [verify, create_release, android, windows, macos, ios_compile, linux, linux_arm64, linux_legacy]
     runs-on: windows-latest
@@ -976,7 +1004,13 @@ jobs:
             throw "GitHub Release $tag does not exist."
           }
           $release = $releaseJson | ConvertFrom-Json
+          if ($env:RESUME_BUILD_NUMBER -and $release.isDraft) {
+            throw 'Resume requires an already public GitHub Release.'
+          }
           $uploadedNames = @($release.assets | ForEach-Object { $_.name })
+          if ($uploadedNames.Count -ne $assetNames.Count) {
+            throw 'Expected exactly 15 installers in the GitHub Release.'
+          }
           $missingAssets = @($assetNames | Where-Object { $uploadedNames -notcontains $_ })
           if ($missingAssets.Count -gt 0) {
             throw "GitHub Release $tag is missing assets: $($missingAssets -join ', ')"
@@ -1000,6 +1034,7 @@ jobs:
       - name: Upload and verify immutable R2 installers
         run: python release-repository/.github/scripts/publish_r2.py upload
       - name: Publish GitHub Release
+        if: ${{ inputs.resume_build_number == '' }}
         shell: pwsh
         run: |
           gh release edit $env:RELEASE_TAG --repo $env:RELEASE_REPOSITORY --draft=false
