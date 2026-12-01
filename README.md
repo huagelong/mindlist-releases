@@ -30,7 +30,11 @@ Break a larger goal into steps and track them on a board. New projects start wit
 
 Keep briefs, decisions, and the details behind your tasks. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
 
-On desktop, the text in notes, tasks, and collection entries is centered and limited to 800 dp by default. Full width is available in Settings.
+On desktop, notes, tasks, and collection entries share the content width setting in dialogs, fullscreen editors, and the collection workspace. The editing area is centered and limited to 800 dp by default; choose Full width in Settings to use the available space.
+
+Rich text uses compact paragraph, list, and quote spacing, with consistent heading sizes and table text across notes, tasks, and collection entries. Desktop editors also share the same padding around the text.
+
+To create a heading, type one to six `#` characters at the start of a line and press Space. This works with desktop and mobile keyboards.
 
 <img src="screenshots/notes.png" alt="MindList note editor" width="760">
 
