@@ -128,13 +128,25 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          previous="$(git tag --merged HEAD --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | grep -Fxv "$RELEASE_TAG" | head -n 1 || true)"
+          # A failed build may already have a source tag. Start from the last
+          # published release so its unreleased changes are included next time.
+          published_tags="$(gh api "repos/$RELEASE_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')"
+          previous=""
+          while IFS= read -r candidate; do
+            if [[ "$candidate" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$candidate" != "$RELEASE_TAG" ]] && \
+              git show-ref --verify --quiet "refs/tags/$candidate" && \
+              git merge-base --is-ancestor "refs/tags/$candidate" HEAD; then
+              previous="$candidate"
+              break
+            fi
+          done <<< "$published_tags"
           if [[ -n "$previous" ]]; then
             git log "$previous..HEAD" --no-merges --format='- %s' > release-notes.md
           else
             git log -30 --no-merges --format='- %s' > release-notes.md
           fi
-          python -c "from pathlib import Path; p=Path('release-notes.md'); lines=[x for x in p.read_text().splitlines() if not x.startswith('- chore: release ')]; text='\n'.join(lines); text=text[:7900].rsplit('\n',1)[0] if len(text)>7900 else text; p.write_text((text or 'Maintenance release.') + '\n', encoding='utf-8')"
+          python -c "from pathlib import Path; p=Path('release-notes.md'); lines=[x for x in p.read_text(encoding='utf-8').splitlines() if not x.startswith('- chore: release ')]; text='\n'.join(lines); text=text[:7900].rsplit('\n',1)[0] if len(text)>7900 else text; p.write_text((text or 'Maintenance release.') + '\n', encoding='utf-8')"
       - name: Create release draft if missing
         shell: bash
         run: |
