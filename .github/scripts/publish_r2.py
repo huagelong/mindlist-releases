@@ -34,13 +34,17 @@ def apk_signing_certificate(path):
     jar = max(jars, key=lambda item: tuple(int(n) for n in re.findall(r'\d+', item.parents[1].name)))
     java_home = os.environ.get('JAVA_HOME')
     java = str(Path(java_home) / 'bin' / ('java.exe' if os.name == 'nt' else 'java')) if java_home else 'java'
-    result = subprocess.run([java, '-jar', str(jar), 'verify', '--print-certs', str(path)],
+    result = subprocess.run([java, '-jar', str(jar), 'verify', '--verbose', '--print-certs', str(path)],
                             check=True, capture_output=True, text=True, timeout=60)
-    certificates = re.findall(r'^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$',
-                              result.stdout, re.MULTILINE)
-    if len(certificates) != 1:
+    signer_counts = re.findall(r'^Number of signers: (\d+)\s*$', result.stdout, re.MULTILINE)
+    # Build-tools 37 labels certificates by signing scheme (for example, V2 Signer).
+    certificates = set(re.findall(
+        r'^(?:Signer #\d+|V[1-4](?:\.\d+)? Signer(?: #\d+)?):? certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$',
+        result.stdout, re.MULTILINE))
+    certificates = {certificate.lower() for certificate in certificates}
+    if signer_counts != ['1'] or len(certificates) != 1:
         raise ValueError('Expected one verified APK signer')
-    return certificates[0].lower()
+    return certificates.pop()
 
 
 def upload(directory, payload_path):

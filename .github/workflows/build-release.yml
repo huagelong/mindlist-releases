@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       resume_build_number:
-        description: Existing public Release build to resume R2/admin submission (leave empty for a new build)
+        description: Existing complete Release build to resume R2/admin submission (leave empty for a new build)
         required: false
         default: ''
         type: string
@@ -1004,9 +1004,6 @@ jobs:
             throw "GitHub Release $tag does not exist."
           }
           $release = $releaseJson | ConvertFrom-Json
-          if ($env:RESUME_BUILD_NUMBER -and $release.isDraft) {
-            throw 'Resume requires an already public GitHub Release.'
-          }
           $uploadedNames = @($release.assets | ForEach-Object { $_.name })
           if ($uploadedNames.Count -ne $assetNames.Count) {
             throw 'Expected exactly 15 installers in the GitHub Release.'
@@ -1038,7 +1035,6 @@ jobs:
       - name: Upload and verify immutable R2 installers
         run: python release-repository/.github/scripts/publish_r2.py upload
       - name: Publish GitHub Release
-        if: ${{ inputs.resume_build_number == '' }}
         shell: pwsh
         run: |
           gh release edit $env:RELEASE_TAG --repo $env:RELEASE_REPOSITORY --draft=false

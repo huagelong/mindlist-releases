@@ -106,12 +106,31 @@ class PublishTests(unittest.TestCase):
         jar.parent.mkdir(parents=True)
         jar.touch()
         with patch.dict(os.environ, {'ANDROID_HOME': str(sdk)}), patch.object(release.subprocess, 'run') as run:
-            run.return_value.stdout = 'Signer #1 certificate SHA-256 digest: ' + 'A' * 64 + '\n'
+            run.return_value.stdout = 'Number of signers: 1\nSigner #1 certificate SHA-256 digest: ' + 'A' * 64 + '\n'
             self.assertEqual(release.apk_signing_certificate(self.root / 'test.apk'), 'a' * 64)
             self.assertTrue(run.call_args.kwargs['check'])
+            self.assertIn('--verbose', run.call_args.args[0])
             run.return_value.stdout += 'Signer #2 certificate SHA-256 digest: ' + 'B' * 64 + '\n'
             with self.assertRaisesRegex(ValueError, 'one verified APK signer'):
                 release.apk_signing_certificate(self.root / 'test.apk')
+
+    def test_build_tools_37_accepts_one_certificate_across_signing_schemes(self):
+        sdk = self.root / 'sdk'
+        jar = sdk / 'build-tools/37.0.0/lib/apksigner.jar'
+        jar.parent.mkdir(parents=True)
+        jar.touch()
+        output = ('Number of signers: 1\nV2 Signer: certificate SHA-256 digest: ' + 'A' * 64 +
+                  '\nV3 Signer: certificate SHA-256 digest: ' + 'a' * 64 + '\n')
+        with patch.dict(os.environ, {'ANDROID_HOME': str(sdk)}), patch.object(release.subprocess, 'run') as run:
+            run.return_value.stdout = output
+            self.assertEqual(release.apk_signing_certificate(self.root / 'test.apk'), 'a' * 64)
+            for invalid in [output.replace('signers: 1', 'signers: 2'),
+                            output.replace('a' * 64, 'b' * 64),
+                            output.replace('Number of signers: 1\n', ''),
+                            'Number of signers: 1\n']:
+                run.return_value.stdout = invalid
+                with self.assertRaisesRegex(ValueError, 'one verified APK signer'):
+                    release.apk_signing_certificate(self.root / 'test.apk')
 
     def test_register_uses_scoped_endpoint_and_deletes_every_retired_page(self):
         self.payload.write_text('{}')
