@@ -8,6 +8,8 @@ MindList's tasks, projects, notes, collections, calendar, and focus timer are fr
 
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
 
+On desktop, right-click tasks, notes, folders, note tabs, or collection entries to open their menus at the pointer. Menus adjust their position near the window edges. Text and image menus in the editors open near the selection.
+
 ### Inbox and tasks
 
 Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly; completing it creates the next future occurrence. Search your tasks or filter them by project, tag, priority, and date.
