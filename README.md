@@ -16,7 +16,7 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly; completing it creates the next future occurrence. Search your tasks or filter them by project, tag, priority, and date.
 
-On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Page searches still filter the current list.
+On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
 
