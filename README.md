@@ -4,6 +4,8 @@
 
 MindList's tasks, projects, notes, collections, calendar, and focus timer are free to use locally without an account. Your work stays on your device, and MindList works offline. Free sync with your own storage does not require an account. A MindList account is needed for the one-time purchase that removes the custom sync device limit, or for a monthly official storage subscription.
 
+Account access uses email and a password, with email verification and password reset.
+
 ## What you can do
 
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
