@@ -6,6 +6,8 @@ MindList's tasks, projects, notes, collections, calendar, and focus timer are fr
 
 Account access uses email and a password, with email verification and password reset.
 
+Verification and password-reset emails explain where to enter the code, how long it is valid, and what to do if you did not request it.
+
 ## What you can do
 
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
@@ -82,6 +84,8 @@ Pending edits are combined into batches to reduce network round trips. Edits mad
 When recovering interrupted sync, MindList checks which edits were already published to avoid discarding later local edits. Conflicts with changes published by another device still favor the remote version.
 
 Choosing a paid plan on the website keeps that selection through registration, email verification, and login. The account page shows the selected plan and a separate checkout button; signing in does not start a payment.
+
+Dodo purchase emails identify the subscription or one-time device purchase and explain the next step for checkout, payment issues, refund failures, and expiration. They link to your account or MindList Support. Expiration notices explain local access, sync, and cloud data retention; your account shows your current access. Terms and privacy update emails link to the announced document version and the account review page, while keeping your previous consent records.
 
 Account overview in the web dashboard shows your plan, expiry date, payment channel, and official storage use, with a link to manage your plan. An empty space includes expandable app setup instructions. Local data and custom storage are not counted here. Password changes and account deletion are under Account and security; terms and privacy have their own tab.
 
