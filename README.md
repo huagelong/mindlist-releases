@@ -120,7 +120,7 @@ The [website download section](https://mindlist.devinghub.com/#download) offers 
 
 Google Play is also coming soon. The website downloads the release confirmed in the admin dashboard from R2 and shows its notes and published history. If the package list is unavailable, use the GitHub release-page link.
 
-Use the official website or release page to download MindList. Windows, macOS and Linux show the update notes, download the matching package, verify its size and SHA256, then install and restart. This requires a client with the new updater. Native upgrades still need testing on all three systems.
+Use the official website or release page to download MindList. Windows, macOS and Linux show the update notes, download the matching package, verify its size and SHA256, then install and restart. The desktop app stays open if the update helper fails to start. If Windows cannot launch the new portable executable, macOS refuses to open the new app or a Linux AppImage fails during its first two seconds, MindList restores and reopens the previous version. This requires a client with the new updater. Native upgrades still need testing on all three systems.
 
 The update dashboard has three tabs: **PC + standard Android**, **App Store**, and **Google Play**. Configure store versions and notes separately, and enable them once the store release is available. Android clients with an available Play Store show the notes and open Google Play to update. Play installations keep using the store if it becomes unavailable; other Android installations use the confirmed APK release.
 
