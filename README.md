@@ -89,7 +89,7 @@ Dodo purchase emails identify the subscription or one-time device purchase and e
 
 Account overview in the web dashboard shows your plan, expiry date, payment channel, and official storage use, with a link to manage your plan. An empty space includes expandable app setup instructions. Local data and custom storage are not counted here. Password changes and account deletion are under Account and security; terms and privacy have their own tab.
 
-Official storage offers six R2 locations. MindList tests them from your device, recommends the fastest result, and lets you choose another. Existing encrypted files are copied before the switch; if the move fails, the original location remains in use.
+Official storage offers six R2 locations. You can choose and save a location right away or wait for MindList to recommend the fastest one for your device. Existing encrypted files are copied before the switch; if the move fails, the original location remains in use.
 
 If an app update changes the sync data format, an older cloud space may need force alignment before normal sync resumes. In sync settings, choose **Force-align sync**, then select the data to keep: this device or the remote space. MindList creates an encrypted local backup first; data found only on the other side will be replaced.
 
