@@ -56,7 +56,9 @@ class PublishTests(unittest.TestCase):
         for number in range(15):
             (self.files / f'MindList-test-{number}.zip').write_bytes(b'installer')
         notes = self.root / 'notes.txt'
-        notes.write_text('Actual source changes', encoding='utf-8')
+        self.notes = '\n'.join(f'<{tag}>\n{tag} · 同步\n</{tag}>' for tag in
+                               ('en-US', 'de-DE', 'es-ES', 'fr-FR', 'ja-JP', 'ko-KR', 'pt-BR', 'zh-CN', 'zh-TW'))
+        notes.write_text(self.notes, encoding='utf-8')
         self.payload = self.root / 'payload.json'
         config = {'VERSION_NAME': '2.0.0', 'BUILD_NUMBER': '100', 'SOURCE_SHA': 'a' * 40,
                   'RELEASE_R2_BUCKET': 'release-test', 'RELEASE_DOWNLOAD_ORIGIN': 'https://download.example',
@@ -74,7 +76,7 @@ class PublishTests(unittest.TestCase):
         release.upload(self.files, self.payload)
         payload = json.loads(self.payload.read_text(encoding='utf-8'))
         self.assertEqual(len(payload['artifacts']), 15)
-        self.assertEqual(payload['releaseNotes'], 'Actual source changes')
+        self.assertEqual(payload['releaseNotes'], self.notes)
         release.upload(self.files, self.payload)
         self.assertEqual(self.storage.uploads, 15)
         self.assertTrue(all(options['StorageClass'] == 'STANDARD' for options in self.storage.upload_options))
