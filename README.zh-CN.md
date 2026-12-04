@@ -144,7 +144,7 @@ Google Play 内部测试包从私有源码仓库在本机使用 `tool/build_play
 
 本仓库需要配置只读私有源码令牌 `MINDLIST_SOURCE_TOKEN`，Android 签名 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_PASSWORD`，以及变量 `ANDROID_KEY_ALIAS`。R2 分发还需 Secrets `RELEASE_R2_ACCESS_KEY_ID`、`RELEASE_R2_SECRET_ACCESS_KEY`、`RELEASE_INGEST_TOKEN`，以及变量 `RELEASE_R2_ENDPOINT`、`RELEASE_R2_BUCKET`、`RELEASE_DOWNLOAD_ORIGIN`、`MINDLIST_RELEASE_API`。Worker 配置相同的发布凭据和下载域名，部署前应用 D1 `0044` 迁移。staging 与 production 使用独立发布桶。Release 由本仓库的 `GITHUB_TOKEN` 写入。工作流不保留构建缓存和中间构建产物；Pages 工作流会使用站点 artifact。托管 runner 结束后清理临时构建文件，正式发布的安装包继续提供下载。
 
-R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R2 不删除 GitHub 安装包和历史说明。不生成各端固定最新安装包链接，也不再生成 Pages `latest.json`。初始说明取自私有源码的提交标题，重试不会覆盖后台手工修改的说明；官网展示最近 50 条已确认记录。
+R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R2 不删除 GitHub 安装包和历史说明。不生成各端固定最新安装包链接，也不再生成 Pages `latest.json`。维护者在打标签前填写源码仓库的 `docs/release-notes/vX.Y.Z.md`。GitHub Release 正文与「PC + 普通 Android」的初始说明使用这份九语文件。工作流重试会保留后台手工修改。官网和客户端按当前语言展示说明，Google Play、App Store 的说明分别手动填写。官网展示最近 50 条已确认记录。
 
 安装包使用 R2 Standard 和自定义 HTTPS 下载域名。上传时显式指定 Standard，并设置一年不可变缓存头。正式与测试环境的独立发布桶、下载域名已创建，四项正式仓库变量已配置。缓存规则已启用，只匹配两个下载域名的 `/releases/` 路径，遵循源站缓存期限，HTTP 错误响应不缓存。两环境六种安装包后缀的小型测试文件均命中缓存，断点下载检查通过。
 
@@ -152,7 +152,7 @@ R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R
 
 15 个 GitHub 文件与后台清单的大小和哈希均一致。三个 Android APK 的签名证书 SHA256 已验证并写入清单，全部 R2 下载地址的大小和缓存头检查通过。真实 Windows x64 安装包完整下载后 SHA256 正确，后续 Range 请求返回 206 并命中缓存。15 个包共约 849 MB，最大约 88 MB，低于当前 Free 套餐 512 MB 的单文件缓存上限。R2 输出流量免费，存储和操作仍按用量计费。七版本保留规则已有自动测试；生产七批轮转及 Windows/macOS/Linux 原机升级尚待实际验收。
 
-2026-12-01 已明确确认一并发布现有源码 `dev`，包括数据格式 12→13、changeset 格式 5→6。旧云空间可能需要强制对齐，保留选定一端并替换另一端独有内容。初始说明以上一次已公开 GitHub Release 为起点，失败构建的标签不会漏掉尚未发布的改动。旧平台更新配置不会自动转成安装包清单；需要先安装带新更新功能的客户端，之后才能用它安装后续更新。
+2026-12-01 已明确确认一并发布现有源码 `dev`，包括数据格式 12→13、changeset 格式 5→6。旧云空间可能需要强制对齐，保留选定一端并替换另一端独有内容。旧平台更新配置不会自动转成安装包清单；需要先安装带新更新功能的客户端，之后才能用它安装后续更新。
 
 客户端已移除 Sentry，发布工作流也已删除对应符号上传。Linux ARM64 与 iOS 改用 Microsoft 官方 ONNX Runtime 1.15.1 NuGet 包，校验固定 SHA256，替代已失效的下载地址；iOS 编译后检查 C API 入口仍在应用中。
 
