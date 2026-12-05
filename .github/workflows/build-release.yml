@@ -97,8 +97,9 @@ jobs:
             echo "pubspec.yaml version $fallback_version_name does not match release tag $tag" >&2
             exit 1
           fi
-          # This repository has its own run counter; start above existing Android version codes.
-          build_number="$((2000 + GITHUB_RUN_NUMBER))"
+          # Reuse this number for the matching Google Play and App Store builds.
+          # Start above the previously used Google Play version codes.
+          build_number="$((8000 + GITHUB_RUN_NUMBER))"
           if [[ -n "$RESUME_BUILD_NUMBER" ]]; then
             if [[ ! "$RESUME_BUILD_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]; then
               echo 'Resume build number must be a positive integer of at most 9 digits.' >&2
@@ -272,26 +273,39 @@ jobs:
             "dist/MindList-android-armeabi-v7a-${{ needs.verify.outputs.asset_suffix }}.apk"
           cp build/app/outputs/flutter-apk/app-x86_64-release.apk \
             "dist/MindList-android-x86_64-${{ needs.verify.outputs.asset_suffix }}.apk"
-      - name: Verify Android APK signatures
+      - name: Verify Android APK signatures and version codes
         shell: bash
+        env:
+          BUILD_NUMBER: ${{ needs.verify.outputs.build_number }}
+          ASSET_SUFFIX: ${{ needs.verify.outputs.asset_suffix }}
         run: |
           set -euo pipefail
           if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME/build-tools" ]]; then
             echo "Android build-tools not found under ANDROID_HOME='${ANDROID_HOME:-}'." >&2
             exit 1
           fi
-          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)/apksigner"
-          if [[ ! -x "$apksigner" ]]; then
-            echo "apksigner not found in $ANDROID_HOME/build-tools." >&2
+          build_tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          apksigner="$build_tools/apksigner"
+          aapt2="$build_tools/aapt2"
+          if [[ ! -x "$apksigner" || ! -x "$aapt2" ]]; then
+            echo "apksigner or aapt2 not found in $build_tools." >&2
             exit 1
           fi
-          echo "==> Using apksigner: $apksigner"
-          for apk in \
-            "dist/MindList-android-arm64-v8a-${{ needs.verify.outputs.asset_suffix }}.apk" \
-            "dist/MindList-android-armeabi-v7a-${{ needs.verify.outputs.asset_suffix }}.apk" \
-            "dist/MindList-android-x86_64-${{ needs.verify.outputs.asset_suffix }}.apk"; do
-            echo "==> Verifying signature: $apk"
+          version_pattern="^package: .* versionCode='([0-9]+)'"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            apk="dist/MindList-android-$abi-$ASSET_SUFFIX.apk"
             "$apksigner" verify --verbose --print-certs "$apk"
+            badging="$("$aapt2" dump badging "$apk")"
+            if [[ ! "$badging" =~ $version_pattern ]]; then
+              echo "Cannot read versionCode from $apk." >&2
+              exit 1
+            fi
+            version_code="${BASH_REMATCH[1]}"
+            if [[ "$version_code" != "$BUILD_NUMBER" ]]; then
+              echo "$apk has versionCode $version_code; expected $BUILD_NUMBER." >&2
+              exit 1
+            fi
+            echo "$apk: verified versionCode $version_code."
           done
       - name: Upload APK to GitHub Release
         shell: bash

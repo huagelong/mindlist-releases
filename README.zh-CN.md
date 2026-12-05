@@ -140,6 +140,8 @@ Android 需要下载安装包后，按系统提示完成安装。
 
 维护者先将 `vX.Y.Z` 标签推送到私有的 `huagelong/mindlist` 仓库，再在本仓库 Actions 页手动运行 **Build and publish MindList**，输入该标签。工作流会验证标签属于私有仓库 `main` 分支，构建各平台安装包，全部核对后，将 15 个包上传到独立 R2 发布桶，发布 GitHub Release，再向后台提交待确认版本。链接、版本号、构建号和初始说明自动填写；管理员可编辑说明，点击“确认发布”才更新官网与客户端。“保存说明”只保存草稿。
 
+新发布的构建号为 `8000 + GITHUB_RUN_NUMBER`。工作流上传前会核对三个官网 APK 的 `versionCode`，确保都等于这个构建号。Google Play 正式 AAB 与 App Store IPA 从同一个源码标签构建，使用 GitHub Release 安装包文件名里的构建号。上传 Play 前，确认该编号高于 Play Console 已用的最高 `versionCode`。商店上传和后台启用仍由维护者手动操作，历史发布保留原编号。
+
 Google Play 内部测试包从私有源码仓库在本机使用 `tool/build_play_test_bundle.ps1` 和原始上传密钥构建，再由维护者上传签名 AAB 到 Play Console。公开仓库不构建或发布 Play 内测包。
 
 本仓库需要配置只读私有源码令牌 `MINDLIST_SOURCE_TOKEN`，Android 签名 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_PASSWORD`，以及变量 `ANDROID_KEY_ALIAS`。R2 分发还需 Secrets `RELEASE_R2_ACCESS_KEY_ID`、`RELEASE_R2_SECRET_ACCESS_KEY`、`RELEASE_INGEST_TOKEN`，以及变量 `RELEASE_R2_ENDPOINT`、`RELEASE_R2_BUCKET`、`RELEASE_DOWNLOAD_ORIGIN`、`MINDLIST_RELEASE_API`。Worker 配置相同的发布凭据和下载域名，部署前应用 D1 `0044` 迁移。staging 与 production 使用独立发布桶。Release 由本仓库的 `GITHUB_TOKEN` 写入。工作流不保留构建缓存和中间构建产物；Pages 工作流会使用站点 artifact。托管 runner 结束后清理临时构建文件，正式发布的安装包继续提供下载。
