@@ -144,7 +144,7 @@ Google Play 内部测试包从私有源码仓库在本机使用 `tool/build_play
 
 本仓库需要配置只读私有源码令牌 `MINDLIST_SOURCE_TOKEN`，Android 签名 Secrets `ANDROID_KEYSTORE_BASE64`、`ANDROID_KEYSTORE_PASSWORD`、`ANDROID_KEY_PASSWORD`，以及变量 `ANDROID_KEY_ALIAS`。R2 分发还需 Secrets `RELEASE_R2_ACCESS_KEY_ID`、`RELEASE_R2_SECRET_ACCESS_KEY`、`RELEASE_INGEST_TOKEN`，以及变量 `RELEASE_R2_ENDPOINT`、`RELEASE_R2_BUCKET`、`RELEASE_DOWNLOAD_ORIGIN`、`MINDLIST_RELEASE_API`。Worker 配置相同的发布凭据和下载域名，部署前应用 D1 `0044` 迁移。staging 与 production 使用独立发布桶。Release 由本仓库的 `GITHUB_TOKEN` 写入。工作流不保留构建缓存和中间构建产物；Pages 工作流会使用站点 artifact。托管 runner 结束后清理临时构建文件，正式发布的安装包继续提供下载。
 
-R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R2 不删除 GitHub 安装包和历史说明。不生成各端固定最新安装包链接，也不再生成 Pages `latest.json`。维护者在打标签前填写源码仓库的 `docs/release-notes/vX.Y.Z.md`。GitHub Release 正文与「PC + 普通 Android」的初始说明使用这份九语文件。工作流重试会保留后台手工修改。官网和客户端按当前语言展示说明，Google Play、App Store 的说明分别手动填写。官网展示最近 50 条已确认记录。
+在「系统设置 → 版本发布配置」可修改 R2 保留构建数，默认 3 组，最少 1 组，包含当前公开版本。设置在下次登记构建时生效。设为 1 时还会额外保留本次待确认构建。清理 R2 不删除 GitHub 安装包和历史说明。不生成各端固定最新安装包链接，也不再生成 Pages `latest.json`。维护者在打标签前填写源码仓库的 `docs/release-notes/vX.Y.Z.md`。GitHub Release 正文与「PC + 普通 Android」的初始说明使用这份九语文件。工作流重试会保留后台手工修改。官网和客户端按当前语言展示说明，Google Play、App Store 的说明分别手动填写。官网展示最近 50 条已确认记录。
 
 安装包使用 R2 Standard 和自定义 HTTPS 下载域名。上传时显式指定 Standard，并设置一年不可变缓存头。正式与测试环境的独立发布桶、下载域名已创建，四项正式仓库变量已配置。缓存规则已启用，只匹配两个下载域名的 `/releases/` 路径，遵循源站缓存期限，HTTP 错误响应不缓存。两环境六种安装包后缀的小型测试文件均命中缓存，断点下载检查通过。
 

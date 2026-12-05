@@ -155,6 +155,15 @@ class PublishTests(unittest.TestCase):
                 release.register(self.payload)
         self.assertEqual(self.storage.deleted, [])
 
+    def test_register_accepts_more_than_seven_retained_builds(self):
+        self.payload.write_text('{}')
+        keep = ['2.0.0-100', '0.9.0-99'] + [f'2.0.0-{build}' for build in range(1, 7)]
+        result = io.BytesIO(json.dumps({'id': '2.0.0-100', 'keep': keep, 'remove': ['1.0.0-1']}).encode())
+        with patch.object(release.urllib.request, 'build_opener') as opener:
+            opener.return_value.open.return_value = result
+            release.register(self.payload)
+        self.assertEqual(self.storage.deleted, ['releases/1.0.0-1/one.exe', 'releases/1.0.0-1/two.zip'])
+
     def test_cleanup_errors_fail_the_job(self):
         self.payload.write_text('{}')
         self.storage.delete_error = True

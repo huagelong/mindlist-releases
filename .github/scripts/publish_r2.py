@@ -113,7 +113,7 @@ def register(payload_path):
             return None
     with urllib.request.build_opener(NoRedirect).open(request, timeout=60) as response:
         result = json.load(response)
-    if (not 1 <= len(result['keep']) <= 7 or result['id'] not in result['keep'] or
+    if (result['id'] not in result['keep'] or
             any(not re.fullmatch(r'\d+\.\d+\.\d+-\d+', item) for item in result['remove'] + result['keep'])):
         raise ValueError('Invalid retention prefix from server')
     client = s3_client()
