@@ -157,3 +157,5 @@ R2 最多保留 7 组完整构建，优先保护当前已确认版本。清理 R
 客户端已移除 Sentry，发布工作流也已删除对应符号上传。Linux ARM64 与 iOS 改用 Microsoft 官方 ONNX Runtime 1.15.1 NuGet 包，校验固定 SHA256，替代已失效的下载地址；iOS 编译后检查 C API 入口仍在应用中。
 
 全部平台检查通过且 15 个安装包均已上传到 Release 后，若 R2 上传或后台登记失败，可再次运行工作流，输入相同标签，并将 `resume_build_number` 填为该批安装包的原构建号。Release 可以仍为草稿。恢复模式核对源码和已有的 15 个安装包，验证或补齐 R2 不可变对象、公开 GitHub Release，再重试登记与清理；跳过重新编译，保留 GitHub 原文件。登记请求使用 `MindList-Release/1.0` 标识，供 Cloudflare 按 API 客户端处理。
+
+管理员可在后台「资源监控」和小时监控邮件中查看「本月折算成本」，包括按 Cloudflare 公开单价估算的总额及 Workers、D1、R2 分项。

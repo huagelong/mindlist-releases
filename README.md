@@ -149,3 +149,5 @@ Publication of the existing source `dev` branch, including data format 12→13 a
 The release workflow no longer uploads Sentry symbols because the client no longer includes Sentry. Linux ARM64 and iOS use Microsoft's ONNX Runtime 1.15.1 NuGet package with a pinned SHA256 instead of unavailable upstream archives. The iOS build checks that the C API entry point remains linked.
 
 If R2 upload or dashboard submission fails after all platform checks pass and all 15 installers reach the Release, run the workflow again with the same tag and set `resume_build_number` to the existing installer build number. The Release may still be a draft. This mode checks the source and all 15 existing assets, verifies or fills missing immutable R2 objects, publishes the Release, and retries registration and cleanup. It skips package builds and leaves GitHub assets unchanged. Requests identify the publisher as `MindList-Release/1.0` so Cloudflare can handle it as an API client.
+
+Administrators can see **Month-to-date usage cost** on the **Monitoring** page and in the hourly monitoring email. Both show the total and a breakdown for Workers, D1, and R2 at Cloudflare's published rates.
