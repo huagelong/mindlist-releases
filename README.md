@@ -154,4 +154,4 @@ Administrators can see **Month-to-date usage cost** on the **Monitoring** page a
 
 On **Scheduled tasks**, administrators can review run history, run tasks on demand, and change or pause production schedules for monitoring, legal notices and old storage cleanup, and daily maintenance.
 Administrators can save the Cloudflare scheduling token under **System settings**.
-Schedules use five-field UTC cron expressions, with the next run shown in Beijing time.
+The schedule picker uses Beijing time and generates a five-field UTC cron expression. Administrators can preview the next run or edit the expression directly.
