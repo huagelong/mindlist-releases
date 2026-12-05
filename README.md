@@ -151,3 +151,6 @@ The release workflow no longer uploads Sentry symbols because the client no long
 If R2 upload or dashboard submission fails after all platform checks pass and all 15 installers reach the Release, run the workflow again with the same tag and set `resume_build_number` to the existing installer build number. The Release may still be a draft. This mode checks the source and all 15 existing assets, verifies or fills missing immutable R2 objects, publishes the Release, and retries registration and cleanup. It skips package builds and leaves GitHub assets unchanged. Requests identify the publisher as `MindList-Release/1.0` so Cloudflare can handle it as an API client.
 
 Administrators can see **Month-to-date usage cost** on the **Monitoring** page and in the hourly monitoring email. Both show the total and a breakdown for Workers, D1, and R2 at Cloudflare's published rates.
+
+On **Scheduled tasks**, administrators can review run history, run tasks on demand, and change or pause production schedules for monitoring, legal notices and old storage cleanup, and daily maintenance.
+Administrators can save the Cloudflare scheduling token under **System settings**.
