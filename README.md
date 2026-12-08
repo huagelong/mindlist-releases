@@ -24,6 +24,8 @@ On Windows and Linux, the + button for new tasks has a light theme-colored backg
 
 New and existing tasks use the same single-column editor on desktop and mobile: project, column, due date, priority, recurrence, and tags sit above the rich-text editor. The properties area scrolls when needed to leave room for writing, and the save button stays above the mobile keyboard. Changes save automatically, and Save and close saves any remaining edits before returning to the list.
 
+Select the due date in the task editor to set the date and time together. MindList displays full dates as yyyy/MM/dd. The picker opens below the due date on desktop and from the bottom of the screen on mobile. Select the × beside the due date to clear it.
+
 <img src="screenshots/inbox.png" alt="MindList task inbox" width="760">
 
 ### Projects
@@ -68,7 +70,7 @@ The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop 
 
 ### Focus timer
 
-Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. You can change the focus and break lengths, and save special dates with reminders.
+Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. You can change the focus and break lengths, and save special dates with reminders. To set the date for a special day, select its date field and pick a day on the calendar.
 
 <img src="screenshots/focus-en.png" alt="MindList focus timer" width="760">
 
