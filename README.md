@@ -8,7 +8,7 @@ Free sync with your own storage does not require an account. You need a MindList
 
 Account access uses email and a password, with email verification and password reset.
 
-Under **Settings → Privacy and security**, you can turn off **Usage statistics**. The first notice explains what MindList collects and lets you turn reporting off before anything is sent. When enabled, MindList reports the app version, operating system version, and architecture. The server also records the connection’s public IP and approximate region. The admin dashboard charts daily activity, first launches, app versions, and approximate regions.
+Under **Settings → Privacy and security**, you can turn off **Usage statistics**. The first notice explains what MindList collects and lets you turn reporting off before anything is sent. When enabled, MindList reports the app version, operating system version, and architecture. The server also records the connection’s public IP and approximate region. Administrators can view charts for daily activity and first launches, along with breakdowns by client platform, app version, and approximate region.
 
 Verification and password-reset emails explain where to enter the code, how long it is valid, and what to do if you did not request it.
 
