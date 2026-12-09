@@ -38,6 +38,8 @@ Break a larger goal into steps and track them on a board. New projects start wit
 
 Keep briefs, decisions, and the details behind your tasks. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
 
+Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content. The media library offers grid and list views, search, and source filters.
+
 On desktop, notes, tasks, and collection entries share the content width setting in dialogs, fullscreen editors, and the collection workspace. The editing area is centered and limited to 800 dp by default; choose Full width in Settings to use the available space.
 
 Rich text uses compact paragraph, list, and quote spacing, with consistent heading sizes and table text across notes, tasks, and collection entries. Desktop editors also share the same padding around the text.
