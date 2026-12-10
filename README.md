@@ -2,23 +2,37 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-MindList's tasks, projects, notes, collections, calendar, and focus timer are free to use locally without an account. Your work stays on your device, and MindList works offline. Free sync with your own storage does not require an account. A MindList account is needed for the one-time purchase that removes the custom sync device limit, or for a monthly official storage subscription.
+Manage tasks, projects, and notes in MindList. Plan tasks on the calendar, track projects on a board, and jot down ideas. Local features, including collections and the focus timer, are free and require no account. Your work is stored on your device by default, so you can work offline.
+
+Free sync with your own storage does not require an account. You need a MindList account for the one-time purchase that removes the custom sync device limit or for a monthly official cloud storage subscription.
 
 Account access uses email and a password, with email verification and password reset.
 
+When you register, MindList saves the approximate country or region of your connection. For paid subscriptions and buyouts, it saves the billing country or store region supplied by the payment provider. Administrators use these codes to count registrations and purchases by region.
+
+Under **Settings → Privacy and security**, you can turn off **Usage statistics**. The first notice explains what MindList collects and lets you turn reporting off before anything is sent. When enabled, MindList reports the app version, operating system version, and architecture. The server also records the connection’s public IP and approximate region. Administrators can view charts for daily activity and first launches, along with breakdowns by client platform, app version, and approximate region.
+
+Verification and password-reset emails explain where to enter the code, how long it is valid, and what to do if you did not request it.
+
 ## What you can do
 
+MindList opens directly into your workspace. The first time you visit a main page, you’ll see its most useful action first. Each page has up to five tips. You can step through them or dismiss them at any time.
+
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
+
+On desktop, right-click tasks, notes, folders, note tabs, or collection entries to open their menus at the pointer. Menus adjust their position near the window edges. Text and image menus in the editors open near the selection.
 
 ### Inbox and tasks
 
 Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly; completing it creates the next future occurrence. Search your tasks or filter them by project, tag, priority, and date.
 
-On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Page searches still filter the current list.
+On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
 
 New and existing tasks use the same single-column editor on desktop and mobile: project, column, due date, priority, recurrence, and tags sit above the rich-text editor. The properties area scrolls when needed to leave room for writing, and the save button stays above the mobile keyboard. Changes save automatically, and Save and close saves any remaining edits before returning to the list.
+
+Select the due date in the task editor to set the date and time together. MindList displays full dates as yyyy/MM/dd. The picker opens below the due date on desktop and from the bottom of the screen on mobile. Select the × beside the due date to clear it.
 
 <img src="screenshots/inbox.png" alt="MindList task inbox" width="760">
 
@@ -31,6 +45,8 @@ Break a larger goal into steps and track them on a board. New projects start wit
 ### Notes
 
 Keep briefs, decisions, and the details behind your tasks. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
+
+Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content. The media library offers grid and list views, search, and source filters.
 
 On desktop, notes, tasks, and collection entries share the content width setting in dialogs, fullscreen editors, and the collection workspace. The editing area is centered and limited to 800 dp by default; choose Full width in Settings to use the available space.
 
@@ -56,7 +72,7 @@ Put deadlines and next steps on the calendar and see your plans by month. You ca
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
-Tasks with due times can remind you about an hour beforehand. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running. On Android, iOS, and macOS, Settings shows whether notifications and the microphone are turned on. Voice input is recognized on your device and inserts text directly into what you are editing.
+Tasks with due times can remind you about an hour beforehand. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running. On Android, iOS, and macOS, open Settings → Permissions to check whether MindList can send notifications and use the microphone. Voice input is recognized on your device and inserts text directly into what you are editing.
 
 The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, and Portuguese. Light, dark, and several additional appearance themes are available.
 
@@ -64,7 +80,7 @@ The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop 
 
 ### Focus timer
 
-Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. You can change the focus and break lengths, and save special dates with reminders.
+Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. You can change the focus and break lengths, and save special dates with reminders. To set the date for a special day, select its date field and pick a day on the calendar.
 
 <img src="screenshots/focus-en.png" alt="MindList focus timer" width="760">
 
@@ -72,8 +88,8 @@ Start a 25-minute pomodoro or count up from zero. Link a task if you want to tra
 
 Tasks, notes, attachments, and collections are stored on your current device. Without sync enabled, they stay there. For sync across devices, choose one of these options:
 
-- **Official cloud storage.** Sign up with an email address and choose 1 GB for $5/month or 10 GB for $10/month; the checkout page shows the final price. Subscribe through the in-app payment page on desktop or the respective app store on mobile when available. Where Dodo billing is enabled, subscribers can switch between 1 GB and 10 GB on the account page. The updated account page shows the subscription status, why a change is blocked, and what to do next. Check again requests a fresh plan preview. Subscriptions scheduled to end can change plans while paid time remains and will keep automatic renewal off. An active subscription removes the device limit for both official and custom sync. Automatic sync checks for changes when the app opens and at the interval you set.
-- **Your own cloud storage.** Connect AWS S3, Cloudflare R2, Alibaba Cloud OSS, Tencent Cloud COS, or another S3-compatible service. Enter the connection details and test them before saving. MindList does not charge for custom sync, though your storage provider may. Without a one-time purchase or active official subscription, each sync space supports two devices. A $10 one-time purchase linked to your MindList account removes that limit; it does not include official storage. On desktop, accounts with an active subscription or a one-time purchase show My plan, which opens the account dashboard without another sign-in. Accounts without either show View purchase options, which opens the web plan page. The card highlights your current plan and groups the plan and subscription controls, with an explanation of where to manage payments and renewals. The app writes files directly to your provider.
+- **Official cloud storage.** To view subscription options, open **MindList account** from sync settings. Sign up with an email address and choose the 1 GB or 10 GB monthly plan. See the [MindList website](https://mindlist.devinghub.com/#pricing) for web pricing. Checkout shows the final price. Subscribe through the in-app payment page on desktop or the respective app store on mobile when available. In the web dashboard, open **Subscriptions and billing** to find the payment portal or purchase history for your channel. Where Dodo billing is enabled, subscribers can switch between 1 GB and 10 GB on the account page. The updated account page shows the subscription status, why a change is blocked, and what to do next. Check again requests a fresh plan preview. Subscriptions scheduled to end can change plans while paid time remains and will keep automatic renewal off. An active subscription removes the device limit for both official and custom sync. If you already use official sync and your account has no active subscription, sync settings shows **Paused**. You can configure custom sync from the same page. Automatic sync checks for changes when the app opens and at the interval you set.
+- **Your own cloud storage.** Connect AWS S3, Cloudflare R2, Alibaba Cloud OSS, Tencent Cloud COS, or another S3-compatible service. Enter the connection details and test them before saving. MindList does not charge for custom sync, though your storage provider may. Without a one-time purchase or active official subscription, each sync space supports two devices. Link a one-time purchase to your MindList account to remove the device limit for your own storage. Official cloud storage is sold separately. See the [MindList website](https://mindlist.devinghub.com/#pricing) for the web price. On desktop, accounts with an active subscription or a one-time purchase show My plan, which opens the account dashboard without another sign-in. Accounts without either show View purchase options, which opens the web plan page. The card highlights your current plan and groups the plan and subscription controls, with an explanation of where to manage payments and renewals. The app writes files directly to your provider.
 
 Pending edits are combined into batches to reduce network round trips. Edits made while sync is running wait for the next sync. Official uploads retry temporary connection failures and keep unconfirmed edits for a later attempt if retries fail.
 
@@ -81,9 +97,13 @@ When recovering interrupted sync, MindList checks which edits were already publi
 
 Choosing a paid plan on the website keeps that selection through registration, email verification, and login. The account page shows the selected plan and a separate checkout button; signing in does not start a payment.
 
-Account overview in the web dashboard shows your plan, expiry date, payment channel, and official storage use, with a link to manage your plan. An empty space includes expandable app setup instructions. Local data and custom storage are not counted here. Password changes and account deletion are under Account and security; terms and privacy have their own tab.
+Dodo purchase emails identify the subscription or one-time device purchase and explain the next step for checkout, payment issues, refund failures, and expiration. They link to your account or MindList Support. Expiration notices explain local access, sync, and cloud data retention; your account shows your current access. Terms and privacy update emails link to the announced document version and the account review page, while keeping your previous consent records.
 
-Official storage offers six R2 locations. MindList tests them from your device, recommends the fastest result, and lets you choose another. Existing encrypted files are copied before the switch; if the move fails, the original location remains in use.
+Account overview in the web dashboard shows your plan, expiry date, payment channel, and official storage use, with a link to manage your plan. An empty space includes expandable app setup instructions. Local data and custom storage are not counted here. Password changes and account deletion are under Account and security; terms and privacy have their own tab. Use the language menu in the top-right corner of the web dashboard to set the language for future account emails, including verification codes, Dodo purchase notices, and terms and privacy updates. When you sign up on the web, your first verification email uses the registration page language.
+
+The Dodo admin page shows the payment environment set by the Worker deployment.
+
+Official storage offers six R2 locations. You can choose and save a location right away or wait for MindList to recommend the fastest one for your device. Existing encrypted files are copied before the switch; if the move fails, the original location remains in use.
 
 If an app update changes the sync data format, an older cloud space may need force alignment before normal sync resumes. In sync settings, choose **Force-align sync**, then select the data to keep: this device or the remote space. MindList creates an encrypted local backup first; data found only on the other side will be replaced.
 
@@ -114,7 +134,7 @@ The [website download section](https://mindlist.devinghub.com/#download) offers 
 
 Google Play is also coming soon. The website downloads the release confirmed in the admin dashboard from R2 and shows its notes and published history. If the package list is unavailable, use the GitHub release-page link.
 
-Use the official website or release page to download MindList. Windows, macOS and Linux show the update notes, download the matching package, verify its size and SHA256, then install and restart. This requires a client with the new updater. Native upgrades still need testing on all three systems.
+Use the official website or release page to download MindList. Windows, macOS and Linux show the update notes, download the matching package, verify its size and SHA256, then install and restart. The desktop app stays open if the update helper fails to start. If Windows cannot launch the new portable executable, macOS refuses to open the new app or a Linux AppImage fails during its first two seconds, MindList restores and reopens the previous version. This requires a client with the new updater. Native upgrades still need testing on all three systems.
 
 The update dashboard has three tabs: **PC + standard Android**, **App Store**, and **Google Play**. Configure store versions and notes separately, and enable them once the store release is available. Android clients with an available Play Store show the notes and open Google Play to update. Play installations keep using the store if it becomes unavailable; other Android installations use the confirmed APK release.
 
@@ -122,7 +142,11 @@ If Play cannot open, a website download is offered only to non-Play installation
 
 ## Publishing
 
+Under **Users → Subscriber compensation**, administrators can set 1–365 whole days per batch. The form starts at 10 days. The preview shows the selected duration and estimated recipient count, and batch history shows the confirmed duration.
+
 Maintainers run **Build and publish MindList** from this repository's Actions tab with a `vX.Y.Z` tag already pushed to the private `huagelong/mindlist` repository. The workflow checks that the tag belongs to its `main` branch, builds every supported platform, uploads the final packages to a draft Release, and uploads all 15 verified packages to a dedicated R2 bucket. It then publishes the GitHub Release and submits a pending version to the admin dashboard. Links, version, build number and initial notes are filled automatically. Review or edit the notes and choose **Confirm publication** to update the website and clients. Saving notes alone keeps them private until confirmation.
+
+New releases use `8000 + GITHUB_RUN_NUMBER` as the build number. The workflow checks that all three website APKs have that exact `versionCode` before it uploads them. On a new build, Actions signs the production Google Play AAB with the Android keystore and uploads it to the production track as a draft. The keystore must match the upload certificate registered in Play Console. Set the repository secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` to the service account JSON with production release access for MindList. Set `MINDLIST_PLAY_BUYOUT_PRODUCT_ID` as a repository variable if a buyout product is available. Check that the build number exceeds all version codes already used in Play Console. Review and submit the draft manually. Build and upload the App Store IPA manually using the same source tag and build number. Enable each store channel in the dashboard once its release is available.
 
 Google Play internal test bundles are built locally from the private source repository with `tool/build_play_test_bundle.ps1`, using the original upload key. Maintainers upload the signed AAB to Play Console. This public repository does not build or publish Play test bundles.
 
@@ -130,7 +154,7 @@ Repository secrets `MINDLIST_SOURCE_TOKEN` (read-only access to the private sour
 
 The Windows installer installs for the current user and normally needs no administrator permission. An "Unknown publisher" warning may appear because the installer does not yet have a commercial code-signing certificate. On Android, download the APK and follow the system's installation prompts.
 
-R2 keeps at most seven complete builds, protecting the currently confirmed release. GitHub packages and published notes remain available after R2 cleanup. No fixed per-platform latest package links or new Pages `latest.json` are generated. Before tagging, maintainers fill in the nine language sections in `docs/release-notes/vX.Y.Z.md` in the source repository. That file supplies the GitHub Release body and the initial notes for desktop and direct Android downloads. Retries preserve dashboard edits. The website and apps show notes in the selected language. Google Play and App Store notes are entered separately. The website shows the most recent 50 confirmed records.
+Set R2 build retention under **System settings → Release settings**. The default is three complete builds, with a minimum of one, including the current public build. Changes apply on the next build registration. A limit of one also keeps the incoming build while it awaits confirmation. GitHub packages and published notes remain available after R2 cleanup. No fixed per-platform latest package links or new Pages `latest.json` are generated. Before tagging, maintainers fill in the nine language sections in `docs/release-notes/vX.Y.Z.md` in the source repository. That file supplies the GitHub Release body and the initial notes for desktop and direct Android downloads. Retries preserve dashboard edits. The website and apps show notes in the selected language. Google Play and App Store notes are entered separately. The website shows the most recent 50 confirmed records.
 
 Installers use R2 Standard through a custom HTTPS download domain. Uploads explicitly select Standard and set immutable one-year cache headers. Separate production and staging buckets and domains have been created, and the four production repository variables are configured. The active cache rule covers both download domains under `/releases/`, respects origin TTLs and does not store HTTP errors. Small test files with all six installer extensions hit the cache on both domains and passed range-download checks.
 
@@ -143,3 +167,11 @@ Publication of the existing source `dev` branch, including data format 12→13 a
 The release workflow no longer uploads Sentry symbols because the client no longer includes Sentry. Linux ARM64 and iOS use Microsoft's ONNX Runtime 1.15.1 NuGet package with a pinned SHA256 instead of unavailable upstream archives. The iOS build checks that the C API entry point remains linked.
 
 If R2 upload or dashboard submission fails after all platform checks pass and all 15 installers reach the Release, run the workflow again with the same tag and set `resume_build_number` to the existing installer build number. The Release may still be a draft. This mode checks the source and all 15 existing assets, verifies or fills missing immutable R2 objects, publishes the Release, and retries registration and cleanup. It skips package builds and leaves GitHub assets unchanged. Requests identify the publisher as `MindList-Release/1.0` so Cloudflare can handle it as an API client.
+
+Administrators can see **Month-to-date usage cost** on the **Monitoring** page and in the hourly monitoring email. Both show the total and a breakdown for Workers, D1, and R2 at Cloudflare's published rates.
+
+The hourly email also shows today's and yesterday's first launches, estimated active devices, registrations, first paid subscriptions, and buyouts. It includes 30-day breakdowns by platform, app version, and region for usage, and by country for registrations and purchases. Dates are in UTC.
+
+On **Scheduled tasks**, administrators can review run history, run tasks on demand, and change or pause production schedules for monitoring, legal notices and old storage cleanup, and daily maintenance.
+Administrators can save the Cloudflare scheduling token under **System settings**.
+The schedule picker uses Beijing time and generates a five-field UTC cron expression. Administrators can preview the next run or edit the expression directly.

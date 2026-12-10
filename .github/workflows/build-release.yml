@@ -7,6 +7,10 @@ on:
         description: Release tag in the private MindList repository (vX.Y.Z)
         required: true
         type: string
+      use_tag_build_number:
+        description: Use the build number in the tagged pubspec for a new release
+        type: boolean
+        default: false
       resume_build_number:
         description: Existing complete Release build to resume R2/admin submission (leave empty for a new build)
         required: false
@@ -97,8 +101,12 @@ jobs:
             echo "pubspec.yaml version $fallback_version_name does not match release tag $tag" >&2
             exit 1
           fi
-          # This repository has its own run counter; start above existing Android version codes.
-          build_number="$((2000 + GITHUB_RUN_NUMBER))"
+          # Reuse this number for the matching Google Play and App Store builds.
+          # Start above the previously used Google Play version codes.
+          build_number="$((8000 + GITHUB_RUN_NUMBER))"
+          if [[ "${{ inputs.use_tag_build_number }}" == "true" ]]; then
+            build_number="$fallback_build_number"
+          fi
           if [[ -n "$RESUME_BUILD_NUMBER" ]]; then
             if [[ ! "$RESUME_BUILD_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]; then
               echo 'Resume build number must be a positive integer of at most 9 digits.' >&2
@@ -272,26 +280,39 @@ jobs:
             "dist/MindList-android-armeabi-v7a-${{ needs.verify.outputs.asset_suffix }}.apk"
           cp build/app/outputs/flutter-apk/app-x86_64-release.apk \
             "dist/MindList-android-x86_64-${{ needs.verify.outputs.asset_suffix }}.apk"
-      - name: Verify Android APK signatures
+      - name: Verify Android APK signatures and version codes
         shell: bash
+        env:
+          BUILD_NUMBER: ${{ needs.verify.outputs.build_number }}
+          ASSET_SUFFIX: ${{ needs.verify.outputs.asset_suffix }}
         run: |
           set -euo pipefail
           if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME/build-tools" ]]; then
             echo "Android build-tools not found under ANDROID_HOME='${ANDROID_HOME:-}'." >&2
             exit 1
           fi
-          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)/apksigner"
-          if [[ ! -x "$apksigner" ]]; then
-            echo "apksigner not found in $ANDROID_HOME/build-tools." >&2
+          build_tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          apksigner="$build_tools/apksigner"
+          aapt2="$build_tools/aapt2"
+          if [[ ! -x "$apksigner" || ! -x "$aapt2" ]]; then
+            echo "apksigner or aapt2 not found in $build_tools." >&2
             exit 1
           fi
-          echo "==> Using apksigner: $apksigner"
-          for apk in \
-            "dist/MindList-android-arm64-v8a-${{ needs.verify.outputs.asset_suffix }}.apk" \
-            "dist/MindList-android-armeabi-v7a-${{ needs.verify.outputs.asset_suffix }}.apk" \
-            "dist/MindList-android-x86_64-${{ needs.verify.outputs.asset_suffix }}.apk"; do
-            echo "==> Verifying signature: $apk"
+          version_pattern="^package: .* versionCode='([0-9]+)'"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            apk="dist/MindList-android-$abi-$ASSET_SUFFIX.apk"
             "$apksigner" verify --verbose --print-certs "$apk"
+            badging="$("$aapt2" dump badging "$apk")"
+            if [[ ! "$badging" =~ $version_pattern ]]; then
+              echo "Cannot read versionCode from $apk." >&2
+              exit 1
+            fi
+            version_code="${BASH_REMATCH[1]}"
+            if [[ "$version_code" != "$BUILD_NUMBER" ]]; then
+              echo "$apk has versionCode $version_code; expected $BUILD_NUMBER." >&2
+              exit 1
+            fi
+            echo "$apk: verified versionCode $version_code."
           done
       - name: Upload APK to GitHub Release
         shell: bash
@@ -318,6 +339,65 @@ jobs:
             "dist/MindList-android-armeabi-v7a-${{ needs.verify.outputs.asset_suffix }}.apk" \
             "dist/MindList-android-x86_64-${{ needs.verify.outputs.asset_suffix }}.apk" \
             --repo "$RELEASE_REPOSITORY"
+
+  google_play:
+    name: Google Play production draft
+    if: ${{ inputs.resume_build_number == '' }}
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check Play publishing credentials
+        shell: pwsh
+        env:
+          PLAY_CREDENTIALS: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:PLAY_CREDENTIALS)) {
+            throw 'Configure GOOGLE_PLAY_SERVICE_ACCOUNT_JSON in the release repository.'
+          }
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: ${{ needs.verify.outputs.source_sha }}
+          token: ${{ secrets.MINDLIST_SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+      - name: Build signed production bundle
+        shell: pwsh
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
+          BUILD_NAME: ${{ needs.verify.outputs.version_name }}
+          BUILD_NUMBER: ${{ needs.verify.outputs.build_number }}
+          BUYOUT_PRODUCT_ID: ${{ vars.MINDLIST_PLAY_BUYOUT_PRODUCT_ID }}
+        run: |
+          $env:ANDROID_KEYSTORE_PATH = Join-Path $env:RUNNER_TEMP 'play-upload.jks'
+          try {
+            [IO.File]::WriteAllBytes($env:ANDROID_KEYSTORE_PATH, [Convert]::FromBase64String($env:ANDROID_KEYSTORE_BASE64))
+            ./tool/build_play_bundle.ps1 -BuildName $env:BUILD_NAME -BuildNumber $env:BUILD_NUMBER -BuyoutProductId $env:BUYOUT_PRODUCT_ID
+          } finally {
+            Remove-Item -LiteralPath $env:ANDROID_KEYSTORE_PATH -Force -ErrorAction SilentlyContinue
+          }
+      - name: Upload production draft to Google Play
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.devinghub.mindlist
+          releaseFiles: build/play-production/mindlist-play-${{ needs.verify.outputs.build_number }}.aab
+          track: production
+          status: draft
+          changesNotSentForReview: true
 
   windows:
     if: ${{ inputs.resume_build_number == '' }}
