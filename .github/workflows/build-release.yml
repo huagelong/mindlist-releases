@@ -7,6 +7,10 @@ on:
         description: Release tag in the private MindList repository (vX.Y.Z)
         required: true
         type: string
+      use_tag_build_number:
+        description: Use the build number in the tagged pubspec for a new release
+        type: boolean
+        default: false
       resume_build_number:
         description: Existing complete Release build to resume R2/admin submission (leave empty for a new build)
         required: false
@@ -100,6 +104,9 @@ jobs:
           # Reuse this number for the matching Google Play and App Store builds.
           # Start above the previously used Google Play version codes.
           build_number="$((8000 + GITHUB_RUN_NUMBER))"
+          if [[ "${{ inputs.use_tag_build_number }}" == "true" ]]; then
+            build_number="$fallback_build_number"
+          fi
           if [[ -n "$RESUME_BUILD_NUMBER" ]]; then
             if [[ ! "$RESUME_BUILD_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]; then
               echo 'Resume build number must be a positive integer of at most 9 digits.' >&2

@@ -16,6 +16,8 @@ Verification and password-reset emails explain where to enter the code, how long
 
 ## What you can do
 
+MindList opens directly into your workspace. The first time you visit a main page, you’ll see its most useful action first. Each page has up to five tips. You can step through them or dismiss them at any time.
+
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
 
 On desktop, right-click tasks, notes, folders, note tabs, or collection entries to open their menus at the pointer. Menus adjust their position near the window edges. Text and image menus in the editors open near the selection.
