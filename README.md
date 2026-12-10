@@ -140,6 +140,8 @@ If Play cannot open, a website download is offered only to non-Play installation
 
 ## Publishing
 
+Under **Users → Subscriber compensation**, administrators can set 1–365 whole days per batch. The form starts at 10 days. The preview shows the selected duration and estimated recipient count, and batch history shows the confirmed duration.
+
 Maintainers run **Build and publish MindList** from this repository's Actions tab with a `vX.Y.Z` tag already pushed to the private `huagelong/mindlist` repository. The workflow checks that the tag belongs to its `main` branch, builds every supported platform, uploads the final packages to a draft Release, and uploads all 15 verified packages to a dedicated R2 bucket. It then publishes the GitHub Release and submits a pending version to the admin dashboard. Links, version, build number and initial notes are filled automatically. Review or edit the notes and choose **Confirm publication** to update the website and clients. Saving notes alone keeps them private until confirmation.
 
 New releases use `8000 + GITHUB_RUN_NUMBER` as the build number. The workflow checks that all three website APKs have that exact `versionCode` before it uploads them. Build the production Google Play AAB and App Store IPA from the same source tag and pass the build number shown in the GitHub Release filenames. Check that it exceeds the highest version code already used in Play Console. Store uploads and dashboard activation are still manual; existing releases keep their original numbers.
