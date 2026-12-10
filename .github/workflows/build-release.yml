@@ -333,6 +333,65 @@ jobs:
             "dist/MindList-android-x86_64-${{ needs.verify.outputs.asset_suffix }}.apk" \
             --repo "$RELEASE_REPOSITORY"
 
+  google_play:
+    name: Google Play production draft
+    if: ${{ inputs.resume_build_number == '' }}
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Check Play publishing credentials
+        shell: pwsh
+        env:
+          PLAY_CREDENTIALS: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:PLAY_CREDENTIALS)) {
+            throw 'Configure GOOGLE_PLAY_SERVICE_ACCOUNT_JSON in the release repository.'
+          }
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: ${{ needs.verify.outputs.source_sha }}
+          token: ${{ secrets.MINDLIST_SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+      - name: Build signed production bundle
+        shell: pwsh
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
+          BUILD_NAME: ${{ needs.verify.outputs.version_name }}
+          BUILD_NUMBER: ${{ needs.verify.outputs.build_number }}
+          BUYOUT_PRODUCT_ID: ${{ vars.MINDLIST_PLAY_BUYOUT_PRODUCT_ID }}
+        run: |
+          $env:ANDROID_KEYSTORE_PATH = Join-Path $env:RUNNER_TEMP 'play-upload.jks'
+          try {
+            [IO.File]::WriteAllBytes($env:ANDROID_KEYSTORE_PATH, [Convert]::FromBase64String($env:ANDROID_KEYSTORE_BASE64))
+            ./tool/build_play_bundle.ps1 -BuildName $env:BUILD_NAME -BuildNumber $env:BUILD_NUMBER -BuyoutProductId $env:BUYOUT_PRODUCT_ID
+          } finally {
+            Remove-Item -LiteralPath $env:ANDROID_KEYSTORE_PATH -Force -ErrorAction SilentlyContinue
+          }
+      - name: Upload production draft to Google Play
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.devinghub.mindlist
+          releaseFiles: build/play-production/mindlist-play-${{ needs.verify.outputs.build_number }}.aab
+          track: production
+          status: draft
+          changesNotSentForReview: true
+
   windows:
     if: ${{ inputs.resume_build_number == '' }}
     name: Windows ${{ matrix.arch }} installer and ZIP
