@@ -7,6 +7,17 @@ on:
         description: Release tag in the private MindList repository (vX.Y.Z)
         required: true
         type: string
+      play_track:
+        description: Google Play track (alpha = closed testing, production = production draft)
+        type: choice
+        options:
+          - alpha
+          - production
+        default: alpha
+      play_only:
+        description: Publish only to Google Play using the build number from an existing GitHub Release
+        type: boolean
+        default: false
       use_tag_build_number:
         description: Use the build number in the tagged pubspec for a new release
         type: boolean
@@ -73,6 +84,8 @@ jobs:
           channel: stable
       - name: Read and validate version
         id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -107,6 +120,15 @@ jobs:
           if [[ "${{ inputs.use_tag_build_number }}" == "true" ]]; then
             build_number="$fallback_build_number"
           fi
+          if [[ "${{ inputs.play_only }}" == "true" ]]; then
+            if [[ -n "$RESUME_BUILD_NUMBER" ]]; then
+              echo "Play-only and R2 recovery are separate operations." >&2
+              exit 1
+            fi
+            assets="$(gh release view "$tag" --repo "$RELEASE_REPOSITORY" --json assets --jq '.assets[].name')"
+            build_number="$(sed -n "s/^MindList-android-arm64-v8a-${version_name//./\.}-\([0-9]\+\)\.apk$/\1/p" <<< "$assets")"
+            [[ "$build_number" =~ ^[1-9][0-9]*$ ]] || { echo "Expected one released arm64 APK for $tag" >&2; exit 1; }
+          fi
           if [[ -n "$RESUME_BUILD_NUMBER" ]]; then
             if [[ ! "$RESUME_BUILD_NUMBER" =~ ^[1-9][0-9]{0,8}$ ]]; then
               echo 'Resume build number must be a positive integer of at most 9 digits.' >&2
@@ -138,7 +160,7 @@ jobs:
       - run: flutter test
 
   create_release:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: Create GitHub Release draft
     needs: verify
     runs-on: ubuntu-latest
@@ -196,7 +218,7 @@ jobs:
           fi
 
   android:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: Android signed APK
     needs: verify
     runs-on: ubuntu-latest
@@ -341,7 +363,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   google_play:
-    name: Google Play production draft
+    name: Google Play ${{ inputs.play_track }}
     if: ${{ inputs.resume_build_number == '' }}
     needs: verify
     runs-on: windows-latest
@@ -389,18 +411,18 @@ jobs:
           } finally {
             Remove-Item -LiteralPath $env:ANDROID_KEYSTORE_PATH -Force -ErrorAction SilentlyContinue
           }
-      - name: Upload production draft to Google Play
+      - name: Publish selected Google Play track
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.devinghub.mindlist
           releaseFiles: build/play-production/mindlist-play-${{ needs.verify.outputs.build_number }}.aab
-          track: production
-          status: draft
-          changesNotSentForReview: true
+          tracks: ${{ inputs.play_track }}
+          status: ${{ inputs.play_track == 'alpha' && 'completed' || 'draft' }}
+          changesNotSentForReview: ${{ inputs.play_track != 'alpha' }}
 
   windows:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: Windows ${{ matrix.arch }} installer and ZIP
     needs: verify
     runs-on: ${{ matrix.runner }}
@@ -521,7 +543,7 @@ jobs:
           }
 
   macos:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: macOS ad-hoc signed ${{ matrix.arch }} ZIP
     needs: verify
     runs-on: macos-15
@@ -594,7 +616,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   ios_compile:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: Verify iOS App Store build (unsigned)
     needs: verify
     runs-on: macos-15
@@ -632,7 +654,7 @@ jobs:
           nm -g build/ios/iphoneos/Runner.app/Runner | grep ' _OrtGetApiBase$'
 
   linux:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: Linux AppImage
     needs: verify
     runs-on: ubuntu-latest
@@ -734,7 +756,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   linux_arm64:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: Linux arm64 DEB and RPM
     needs: verify
     runs-on: ubuntu-24.04-arm
@@ -818,7 +840,7 @@ jobs:
             --repo "$RELEASE_REPOSITORY"
 
   linux_legacy:
-    if: ${{ inputs.resume_build_number == '' }}
+    if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
     name: Linux legacy AppImage (glibc 2.31)
     needs: verify
     runs-on: ubuntu-latest
@@ -1009,7 +1031,7 @@ jobs:
 
   publish:
     if: >-
-      ${{ !cancelled() && needs.verify.result == 'success' &&
+      ${{ !cancelled() && !inputs.play_only && needs.verify.result == 'success' &&
           (inputs.resume_build_number != '' ||
            (needs.create_release.result == 'success' && needs.android.result == 'success' &&
             needs.windows.result == 'success' && needs.macos.result == 'success' &&
