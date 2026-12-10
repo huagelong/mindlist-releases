@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       play_track:
-        description: Google Play track (alpha = closed testing, production = production draft)
+        description: Google Play track (alpha = closed testing draft, production = production draft)
         type: choice
         options:
           - alpha
@@ -418,15 +418,15 @@ jobs:
           } finally {
             Remove-Item -LiteralPath $env:ANDROID_KEYSTORE_PATH -Force -ErrorAction SilentlyContinue
           }
-      - name: Publish selected Google Play track
+      - name: Save draft to selected Google Play track
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.devinghub.mindlist
           releaseFiles: build/play-production/mindlist-play-${{ needs.verify.outputs.build_number }}.aab
           tracks: ${{ inputs.play_track }}
-          status: ${{ inputs.play_track == 'alpha' && 'completed' || 'draft' }}
-          changesNotSentForReview: ${{ inputs.play_track != 'alpha' }}
+          status: draft
+          changesNotSentForReview: true
 
   windows:
     if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}

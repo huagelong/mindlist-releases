@@ -154,7 +154,7 @@ Android 需要下载安装包后，按系统提示完成安装。
 
 维护者先将 `vX.Y.Z` 标签推送到私有的 `huagelong/mindlist` 仓库，再在本仓库 Actions 页手动运行 **Build and publish MindList**，输入该标签。工作流会验证标签属于私有仓库 `main` 分支，构建各平台安装包，全部核对后，将 15 个包上传到独立 R2 发布桶，发布 GitHub Release，再向后台提交待确认版本。链接、版本号、构建号和初始说明自动填写；管理员可编辑说明，点击“确认发布”才更新官网与客户端。“保存说明”只保存草稿。
 
-新发布的构建号为 `8000 + GITHUB_RUN_NUMBER`。工作流上传前会核对三个官网 APK 的 `versionCode`，确保都等于这个构建号。在 `play_track` 选择 Google Play 轨道。默认的 `alpha` 提交签名 AAB 供封闭测试，`production` 将正式版保存为草稿，供维护者核对并送审。勾选 `play_only` 可使用已有 GitHub Release 的原构建号单独发布到 Play。请核对签名证书与 Play Console 登记的上传证书一致，构建号高于所有轨道已用的最高 `versionCode`。在仓库 Secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` 中保存有权管理 MindList 生产版本的服务账号 JSON。已开通买断商品时，在仓库变量 `MINDLIST_PLAY_BUYOUT_PRODUCT_ID` 填写商品 ID。App Store IPA 仍使用相同源码标签和构建号手动构建上传，各商店版本上架后再启用对应后台渠道。
+新发布的构建号为 `8000 + GITHUB_RUN_NUMBER`。工作流上传前会核对三个官网 APK 的 `versionCode`，确保都等于这个构建号。在 `play_track` 选择 Google Play 轨道。默认的 `alpha`（封闭测试）和 `production`（正式版）都只保存草稿。维护者确认后在 Play Console 手动送审。勾选 `play_only` 可使用已有 GitHub Release 的原构建号单独发布到 Play。请核对签名证书与 Play Console 登记的上传证书一致，构建号高于所有轨道已用的最高 `versionCode`。在仓库 Secret `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` 中保存有权管理 MindList 生产版本的服务账号 JSON。已开通买断商品时，在仓库变量 `MINDLIST_PLAY_BUYOUT_PRODUCT_ID` 填写商品 ID。App Store IPA 仍使用相同源码标签和构建号手动构建上传，各商店版本上架后再启用对应后台渠道。
 
 Google Play 内部测试包从私有源码仓库在本机使用 `tool/build_play_test_bundle.ps1` 和原始上传密钥构建，再由维护者上传签名 AAB 到 Play Console。公开仓库不构建或发布 Play 内测包。
 
