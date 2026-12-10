@@ -8,6 +8,8 @@ Free sync with your own storage does not require an account. You need a MindList
 
 Account access uses email and a password, with email verification and password reset.
 
+When you register, MindList saves the approximate country or region of your connection. For paid subscriptions and buyouts, it saves the billing country or store region supplied by the payment provider. Administrators use these codes to count registrations and purchases by region.
+
 Under **Settings → Privacy and security**, you can turn off **Usage statistics**. The first notice explains what MindList collects and lets you turn reporting off before anything is sent. When enabled, MindList reports the app version, operating system version, and architecture. The server also records the connection’s public IP and approximate region. Administrators can view charts for daily activity and first launches, along with breakdowns by client platform, app version, and approximate region.
 
 Verification and password-reset emails explain where to enter the code, how long it is valid, and what to do if you did not request it.
@@ -163,6 +165,8 @@ The release workflow no longer uploads Sentry symbols because the client no long
 If R2 upload or dashboard submission fails after all platform checks pass and all 15 installers reach the Release, run the workflow again with the same tag and set `resume_build_number` to the existing installer build number. The Release may still be a draft. This mode checks the source and all 15 existing assets, verifies or fills missing immutable R2 objects, publishes the Release, and retries registration and cleanup. It skips package builds and leaves GitHub assets unchanged. Requests identify the publisher as `MindList-Release/1.0` so Cloudflare can handle it as an API client.
 
 Administrators can see **Month-to-date usage cost** on the **Monitoring** page and in the hourly monitoring email. Both show the total and a breakdown for Workers, D1, and R2 at Cloudflare's published rates.
+
+The hourly email also shows today's and yesterday's first launches, estimated active devices, registrations, first paid subscriptions, and buyouts. It includes 30-day breakdowns by platform, app version, and region for usage, and by country for registrations and purchases. Dates are in UTC.
 
 On **Scheduled tasks**, administrators can review run history, run tasks on demand, and change or pause production schedules for monitoring, legal notices and old storage cleanup, and daily maintenance.
 Administrators can save the Cloudflare scheduling token under **System settings**.
