@@ -37,6 +37,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  MINDLIST_BUYOUT_PUBLIC_KEY: ${{ vars.MINDLIST_BUYOUT_PUBLIC_KEY }}
   FLUTTER_VERSION: "3.44.3"
   RELEASE_TAG: ${{ inputs.tag }}
   RESUME_BUILD_NUMBER: ${{ inputs.resume_build_number }}
@@ -289,6 +290,7 @@ jobs:
       - run: flutter pub get
       - run: >-
           flutter build apk --release --split-per-abi
+          "--dart-define=MINDLIST_BUYOUT_PUBLIC_KEY=$MINDLIST_BUYOUT_PUBLIC_KEY"
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Prepare Android artifacts
@@ -409,12 +411,11 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
           BUILD_NAME: ${{ needs.verify.outputs.version_name }}
           BUILD_NUMBER: ${{ needs.verify.outputs.build_number }}
-          BUYOUT_PRODUCT_ID: ${{ vars.MINDLIST_PLAY_BUYOUT_PRODUCT_ID }}
         run: |
           $env:ANDROID_KEYSTORE_PATH = Join-Path $env:RUNNER_TEMP 'play-upload.jks'
           try {
             [IO.File]::WriteAllBytes($env:ANDROID_KEYSTORE_PATH, [Convert]::FromBase64String($env:ANDROID_KEYSTORE_BASE64))
-            ./tool/build_play_bundle.ps1 -BuildName $env:BUILD_NAME -BuildNumber $env:BUILD_NUMBER -BuyoutProductId $env:BUYOUT_PRODUCT_ID
+            ./tool/build_play_bundle.ps1 -BuildName $env:BUILD_NAME -BuildNumber $env:BUILD_NUMBER
           } finally {
             Remove-Item -LiteralPath $env:ANDROID_KEYSTORE_PATH -Force -ErrorAction SilentlyContinue
           }
@@ -472,6 +473,7 @@ jobs:
       - run: flutter pub get
       - run: >-
           flutter build windows --release
+          "--dart-define=MINDLIST_BUYOUT_PUBLIC_KEY=$env:MINDLIST_BUYOUT_PUBLIC_KEY"
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Install ARM64 voice libraries
@@ -584,6 +586,7 @@ jobs:
       - run: flutter pub get
       - run: >-
           flutter build macos --release
+          "--dart-define=MINDLIST_BUYOUT_PUBLIC_KEY=$MINDLIST_BUYOUT_PUBLIC_KEY"
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Verify signature and package macOS app
@@ -653,6 +656,7 @@ jobs:
       - name: Compile iOS with subscription products
         run: >-
           flutter build ios --release --no-codesign
+          "--dart-define=MINDLIST_BUYOUT_PUBLIC_KEY=$MINDLIST_BUYOUT_PUBLIC_KEY"
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Verify iOS app and ONNX Runtime entry point
@@ -698,6 +702,7 @@ jobs:
       - run: flutter pub get
       - run: >-
           flutter build linux --release
+          "--dart-define=MINDLIST_BUYOUT_PUBLIC_KEY=$MINDLIST_BUYOUT_PUBLIC_KEY"
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Create Linux AppImage
@@ -799,6 +804,7 @@ jobs:
       - run: flutter pub get
       - run: >-
           flutter build linux --release --target-platform linux-arm64
+          "--dart-define=MINDLIST_BUYOUT_PUBLIC_KEY=$MINDLIST_BUYOUT_PUBLIC_KEY"
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Install ARM64 ONNX Runtime
@@ -904,6 +910,7 @@ jobs:
       - run: flutter pub get
       - run: >-
           flutter build linux --release
+          "--dart-define=MINDLIST_BUYOUT_PUBLIC_KEY=$MINDLIST_BUYOUT_PUBLIC_KEY"
           --build-name "${{ needs.verify.outputs.version_name }}"
           --build-number "${{ needs.verify.outputs.build_number }}"
       - name: Compile legacy-compatible SQLite
