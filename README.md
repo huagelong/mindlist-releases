@@ -16,7 +16,7 @@ Verification and password-reset emails explain where to enter the code, how long
 
 ## What you can do
 
-MindList opens directly into your workspace. The first time you visit a main page, you’ll see its most useful action first. Each page has up to five tips. You can step through them or dismiss them at any time.
+MindList opens directly into your workspace. The first time you open the Inbox, a guide shows you where to add a task. The task editor and project board show you how to set deadlines and move work between columns. Each guide has up to four steps and shows relevant keyboard shortcuts on desktop. Select Skip at any time. To see the tips again, go to Settings → About → Show guides again.
 
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
 
