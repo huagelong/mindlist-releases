@@ -411,12 +411,11 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
           BUILD_NAME: ${{ needs.verify.outputs.version_name }}
           BUILD_NUMBER: ${{ needs.verify.outputs.build_number }}
-          BUYOUT_PRODUCT_ID: ${{ vars.MINDLIST_PLAY_BUYOUT_PRODUCT_ID }}
         run: |
           $env:ANDROID_KEYSTORE_PATH = Join-Path $env:RUNNER_TEMP 'play-upload.jks'
           try {
             [IO.File]::WriteAllBytes($env:ANDROID_KEYSTORE_PATH, [Convert]::FromBase64String($env:ANDROID_KEYSTORE_BASE64))
-            ./tool/build_play_bundle.ps1 -BuildName $env:BUILD_NAME -BuildNumber $env:BUILD_NUMBER -BuyoutProductId $env:BUYOUT_PRODUCT_ID
+            ./tool/build_play_bundle.ps1 -BuildName $env:BUILD_NAME -BuildNumber $env:BUILD_NUMBER
           } finally {
             Remove-Item -LiteralPath $env:ANDROID_KEYSTORE_PATH -Force -ErrorAction SilentlyContinue
           }
