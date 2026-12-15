@@ -26,7 +26,7 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 ### Inbox and tasks
 
-Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
+Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Inbox and All Tasks show the earliest unfinished occurrence of each series. Check it off to see the next one. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
 
 On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
 
