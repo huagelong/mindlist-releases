@@ -26,7 +26,7 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 ### Inbox and tasks
 
-Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly; completing it creates the next future occurrence. Search your tasks or filter them by project, tag, priority, and date.
+Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
 
 On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
 
@@ -70,7 +70,7 @@ On mobile, tap tabs or swipe left and right to switch between Today and Calendar
 
 ### Calendar
 
-Put deadlines and next steps on the calendar and see your plans by month. A gray repeat icon marks a read-only preview of a future occurrence. Complete the current task to edit or check off the next one. You can also copy a summary of what you completed this week.
+View your plans by month and copy a summary of what you completed this week. MindList creates recurring tasks for a rolling 30-day period starting today. Edit or check off each occurrence separately. A gray repeat icon marks a read-only preview. You can stop repeating a task and keep the occurrences already created.
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
