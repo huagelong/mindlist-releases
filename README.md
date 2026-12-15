@@ -70,7 +70,7 @@ On mobile, tap tabs or swipe left and right to switch between Today and Calendar
 
 ### Calendar
 
-Put deadlines and next steps on the calendar and see your plans by month. You can also copy a summary of what you completed this week.
+Put deadlines and next steps on the calendar and see your plans by month. A gray repeat icon marks a read-only preview of a future occurrence. Complete the current task to edit or check off the next one. You can also copy a summary of what you completed this week.
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
