@@ -18,7 +18,9 @@ Verification and password-reset emails explain where to enter the code, how long
 
 ## What you can do
 
-MindList opens directly into your workspace. The first time you open the Inbox, a guide shows you where to add a task. The task editor and project board show you how to set deadlines and move work between columns. Each guide has up to four steps and shows relevant keyboard shortcuts on desktop. Select Skip at any time. To see the tips again, go to Settings → About → Show guides again.
+Select Configure sync in the first Inbox tip to choose official sync or your own cloud storage. You can also work locally and open Settings → Sync later. Use the same encryption password on all devices. Sync the original device first. Once it succeeds, sync the other device and check a recently edited task. If something goes wrong, check the sync logs for errors.
+
+The Inbox shows you how to add your first task and work with several tasks at once. The task editor explains how to set up recurring tasks, and the calendar shows where to copy your weekly report. Desktop tips include keyboard shortcuts. Select Skip to end a page’s guide. To see the tips again, go to Settings → About → Show guides again.
 
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
 
