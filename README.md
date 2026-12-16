@@ -8,13 +8,15 @@ Manage tasks, projects, and notes in MindList. Plan tasks on the calendar, track
 
 Account access uses email and a password, with email verification and password reset.
 
+If your only active plan is a gift from MindList, the account page explains that you won't be charged when it expires. For paid subscriptions, select **Manage subscription** to manage auto-renewal. On the web, **Subscriptions and billing** lists a link for each store where you have an active subscription. Cancel automatic renewals in each store before deleting your account. Dodo subscribers can also update their payment method through Dodo.
+
 A separate **Plus** purchase stays active after a subscription expires. In builds with offline licensing, each device can use unlimited custom sync for up to 24 hours after each online check during the first 30 days after purchase. Temporary access ends at the 30-day mark. Each device then needs one successful online check to save a permanent license. Custom sync can verify that license locally and still needs access to your own storage. Sign in again after switching devices, reinstalling the app, or signing out. MindList checks for refunds when you sign in. If a network problem interrupts the check, MindList retries during the next custom sync. You can keep using a valid local license in the meantime.
 
 When you register, MindList saves the approximate country or region of your connection. For paid subscriptions and one-time purchases, it saves the billing country or store region supplied by the payment provider. Administrators use these codes to count registrations and purchases by region.
 
 Under **Settings → Privacy and security**, you can turn off **Usage statistics**. The first notice explains what MindList collects and lets you turn reporting off before anything is sent. When enabled, MindList reports the app version, operating system version, and architecture. The server also records the connection’s public IP and approximate region. Administrators can view charts for daily activity and first launches, along with breakdowns by client platform, app version, and approximate region.
 
-Verification and password-reset emails explain where to enter the code, how long it is valid, and what to do if you did not request it.
+To verify your email or reset your account password, enter the 6-digit code from your email within 5 minutes. If the email doesn’t arrive, check your spam folder before requesting a new code.
 
 ## What you can do
 
@@ -42,7 +44,7 @@ Select the due date in the task editor to set the date and time together. MindLi
 
 ### Projects
 
-Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns; you can change the columns and move tasks between them. Archive projects and tasks when you no longer need them in your active workspace.
+Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. When deleting a column that still has tasks, choose where to move them first. Archive projects and tasks when you no longer need them in your active workspace.
 
 <img src="screenshots/board.png" alt="MindList project board" width="760">
 
@@ -90,7 +92,7 @@ The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop 
 
 ### Focus timer
 
-Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. You can change the focus and break lengths, and save special dates with reminders. To set the date for a special day, select its date field and pick a day on the calendar.
+Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. In Timer settings, choose how long to focus and rest, how many pomodoros to complete before a long break and how many to aim for each day. You can also save special dates with reminders. To set the date for a special day, select its date field and pick a day on the calendar.
 
 <img src="screenshots/focus-en.png" alt="MindList focus timer" width="760">
 
@@ -119,7 +121,7 @@ The Dodo admin page shows the payment environment set by the Worker deployment.
 
 Official storage offers six R2 locations. You can choose and save a location right away or wait for MindList to recommend the fastest one for your device. Existing encrypted files are copied before the switch; if the move fails, the original location remains in use.
 
-If an app update changes the sync data format, an older cloud space may need force alignment before normal sync resumes. In sync settings, choose **Force-align sync**, then select the data to keep: this device or the remote space. MindList creates an encrypted local backup first; data found only on the other side will be replaced.
+If an update reports an older cloud data format, open **Settings → Sync → Overwrite synced data**. Choose whether to keep the copy on this device or in the cloud. MindList creates an encrypted backup on this device first. Changes saved only on the side you overwrite will be lost.
 
 On Windows, macOS, and Linux, you can choose the local data folder. On mobile, the operating system provides the app's storage location.
 
@@ -127,7 +129,7 @@ On Windows, macOS, and Linux, you can choose the local data folder. On mobile, t
 
 - **Backups and synced files are encrypted.** Set an encryption password to protect local backups, exported backups, and files uploaded to official or personal cloud storage. The password is kept in the current device's secure storage. MindList cannot see or reset it.
 - **Your account password is separate.** An account password can be reset by email. If you lose the encryption password, you cannot restore the backups and cloud copies it protected. After changing it, new backups and sync use the new password; older backups still need the old one.
-- **Restoring a backup requires its password.** MindList explains what will be affected and backs up your current data before replacing it.
+- **MindList only supports `.mindlist` backup files.** Open **Settings → Backup & import**, select **Choose backup file**, enter the encryption password used to create the backup and review the preview. When you confirm an import or restore, MindList backs up the data on this device before replacing it. If sync is on, the next successful sync also replaces your cloud data.
 - **Official storage holds encrypted content.** MindList can see your email, plan, storage use, and connected devices, but cannot read your tasks, notes, or attachments. If the space fills up, you can still view existing content; uploads resume after you free space or upgrade. Deleting an account removes its registered encrypted files from official storage but does not delete local data or files in storage you own. Manage Google Play and App Store subscriptions through those stores.
 - **Your storage provider receives encrypted files.** Storage credentials stay in the device's secure storage and are not included in backups. Clearing sync settings disconnects that device without deleting cloud files.
 - **Sync connections use encryption by default.** An unencrypted address is allowed only on a local network after explicit confirmation. If two devices edit the same item at once, the version that syncs first is kept; the other unsynced change can be overwritten. The sync log records the conflict.
