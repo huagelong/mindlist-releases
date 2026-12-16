@@ -109,6 +109,12 @@ If you use custom sync on more than two devices, a linked device can reuse a suc
 
 Pending edits are combined into batches to reduce network round trips. Edits made while sync is running wait for the next sync. Official uploads retry temporary connection failures and keep unconfirmed edits for a later attempt if retries fail.
 
+When there are no pending edits, MindList can check for cloud updates while verifying local files. On supported servers, manual official sync combines four checks into one request when the device has a recent sync history. New changes and missing attachments are transferred as needed. Custom S3 storage continues to use direct requests.
+
+When connecting directly to the official account service, MindList can try multiple addresses returned by your device. It uses the first connection that passes security checks and remembers that address for five minutes on the same network. After you switch networks, MindList checks again when it opens a new connection.
+
+If you restart MindList within 10 minutes of verification, official sync can reuse read access while your subscription and credentials remain valid. Refreshing credentials for the same account and storage location can reuse open connections. The sync log includes preparation in the total time and shows how long authorization, connection setup, and data transfer took. If your subscription has expired, the sync status and log show the failure even before any files are transferred.
+
 When recovering interrupted sync, MindList checks which edits were already published to avoid discarding later local edits. Conflicts with changes published by another device still favor the remote version.
 
 Choosing a paid plan on the website keeps that selection through registration, email verification, and login. The account page shows the selected plan and a separate checkout button; signing in does not start a payment.
