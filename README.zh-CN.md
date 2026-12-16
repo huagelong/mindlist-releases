@@ -177,6 +177,12 @@ Android 需要下载安装包后，按系统提示完成安装。
 
 在 MindList 管理后台的 Google Play 和 App Store 页面分别填写专业版、旗舰版和可选的畅享版商品 ID。先部署商品接口，再发布新版客户端。之后修改商品 ID，重新打开或刷新账号页即可生效，无需设置 GitHub 商品变量或重新打包。旧版客户端仍使用安装包内的 ID。
 
+如果商店显示已购买，但 MindList 没有显示对应套餐，请勿重复购买。用购买时的商店账号和 MindList 账号登录，打开「MindList 账号」，点「恢复购买」。已退款的订单无法恢复。
+
+Google Play 许可测试人员可以在正式环境验证订阅和畅享版。测试购买不计入正式订单和收入统计。测试购买的畅享版仅支持联网验证。
+
+管理员后台只显示管理功能。打开「订单列表」，可按渠道筛选，或用完整邮箱、MindList 订单号、渠道交易号查询。「测试」页也会显示 Google Play 测试权益的当前状态。个人套餐、订单和安全设置请在 [MindList 账号](https://mindlist.devinghub.com/app) 查看。
+
 启用离线授权时，在管理员后台「系统设置」保存 Ed25519 签名私钥，将对应的 32 字节原始公钥用 Base64 编码后填入仓库变量 `MINDLIST_BUYOUT_PUBLIC_KEY`。手动构建时通过同名 `--dart-define` 传入公钥。
 
 Google Play 内部测试包从私有源码仓库在本机使用 `tool/build_play_test_bundle.ps1` 和原始上传密钥构建，再由维护者上传签名 AAB 到 Play Console。公开仓库不构建或发布 Play 内测包。

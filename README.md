@@ -169,6 +169,12 @@ New releases use `8000 + GITHUB_RUN_NUMBER` as the build number. The workflow ch
 
 Enter the product IDs for Pro, Ultimate and optionally Plus on the Google Play and App Store pages in the MindList admin dashboard. Deploy the product API before releasing the updated app. After that, reopen or refresh the account page to pick up changes. No GitHub product variables or rebuilds are needed. Older versions still use their built-in IDs.
 
+If the store shows a purchase that’s missing from MindList, don’t buy it again. Sign in with the same store and MindList accounts you used to buy it. Open **MindList account** and tap **Restore purchase**. Refunded orders can’t be restored.
+
+Google Play license testers can verify subscriptions and Plus on production. Test purchases don’t appear in paid orders or revenue reports. Test Plus purchases only work online.
+
+The admin site shows management tools only. Open **All orders** to filter by channel or search by full email address, MindList order ID or payment provider transaction ID. The **Test** tab includes the current status of Google Play test access. For your own plan, orders and security settings, use your [MindList account](https://mindlist.devinghub.com/app).
+
 For offline licensing, save the Ed25519 signing private key in the admin dashboard under System settings. Set the repository variable `MINDLIST_BUYOUT_PUBLIC_KEY` to the matching Base64-encoded 32-byte raw public key. For manual builds, pass the public key with the same `--dart-define` name.
 
 Google Play internal test bundles are built locally from the private source repository with `tool/build_play_test_bundle.ps1`, using the original upload key. Maintainers upload the signed AAB to Play Console. This public repository does not build or publish Play test bundles.
