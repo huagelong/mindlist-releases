@@ -32,6 +32,8 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Inbox and All Tasks show the earliest unfinished occurrence of each series. Check it off to see the next one. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
 
+In All Tasks, you can permanently delete tasks completed more than 7, 30, or 90 days ago. This includes tasks hidden by the current search or filters. Check the count before confirming. You can’t undo this action.
+
 On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
@@ -44,13 +46,13 @@ Select the due date in the task editor to set the date and time together. MindLi
 
 ### Projects
 
-Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. When deleting a column that still has tasks, choose where to move them first. Archive projects and tasks when you no longer need them in your active workspace.
+Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. When deleting a column that still has tasks, choose where to move them first. Open Archive to restore archived projects and tasks or delete them permanently.
 
 <img src="screenshots/board.png" alt="MindList project board" width="760">
 
 ### Notes
 
-Keep briefs, decisions, and the details behind your tasks. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
+Keep briefs, decisions, and the details behind your tasks. Set separate size limits for images and other files under Settings → Application → Image and attachment size limits. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
 
 Export labels, reminders, and error messages use your app language. If you switch languages while deleting a task, testing a connection, or running a backup, the full error message appears in the new language. Connection test errors include the HTTP status code when available. Existing errors in the sign-in form, sync settings, project editor, and attachment size settings also switch languages. You can keep your entries without submitting the form again.
 
@@ -70,7 +72,7 @@ To create a heading, type one to six `#` characters at the start of a line and p
 
 ### Collections
 
-Keep meeting agendas, handoff notes, reference material, and checklists together in collections.
+Keep meeting agendas, handoff notes, reference material, and checklists together in collections. Before deleting a collection, check the total in the confirmation dialog. Deleting it removes every entry and attachment, including those hidden by search.
 
 Switch between a collection board, a cross-collection list sorted by recent updates, and a workspace for one collection at a time. The workspace shows entries in their saved order. On wide screens, edit rich text, images, and attachments directly in the right pane; changes are saved before switching entries, collections, or views. Smaller screens use the entry editor dialog.
 
@@ -84,7 +86,7 @@ View your plans by month and copy a summary of what you completed this week. Min
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
-Tasks with due times can remind you about an hour beforehand. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running. On Android, iOS, and macOS, open Settings → Permissions to check whether MindList can send notifications and use the microphone. Voice input is recognized on your device and inserts text directly into what you are editing.
+By default, MindList reminds you one hour before a task is due and again at the due time. In Settings → Deadline reminders, change the lead time or turn off either reminder independently. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running. On Android, iOS, and macOS, open Settings → Permissions to check whether MindList can send notifications and use the microphone. In Settings → Application → Voice input, choose the recognition language and model. Select “Download required models and enable” to get any missing files. The desktop New task window currently has no microphone button.
 
 The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, and Portuguese. Light, dark, and several additional appearance themes are available.
 
@@ -92,7 +94,9 @@ The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop 
 
 ### Focus timer
 
-Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. In Timer settings, choose how long to focus and rest, how many pomodoros to complete before a long break and how many to aim for each day. You can also save special dates with reminders. To set the date for a special day, select its date field and pick a day on the calendar.
+Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. In Timer settings, choose how long to focus and rest, how many pomodoros to complete before a long break and how many to aim for each day. Clearing focus history resets your totals and keeps the linked tasks.
+
+In Special days, select the date field to open the calendar. Advance and same-day reminders are scheduled for 9 AM local time. Set the number of days to 0 to turn off advance reminders. You can turn same-day reminders on or off separately.
 
 <img src="screenshots/focus-en.png" alt="MindList focus timer" width="760">
 
@@ -129,7 +133,7 @@ Official storage offers six R2 locations. You can choose and save a location rig
 
 If an update reports an older cloud data format, open **Settings → Sync → Overwrite synced data**. Choose whether to keep the copy on this device or in the cloud. MindList creates an encrypted backup on this device first. Changes saved only on the side you overwrite will be lost.
 
-On Windows, macOS, and Linux, you can choose the local data folder. On mobile, the operating system provides the app's storage location.
+On Windows, macOS, and Linux, choose an empty local folder under Settings → Data storage location. Quit and reopen MindList to copy your data, attachments, backups and speech models. MindList uses the new folder once copying finishes and keeps the original files. On mobile, the operating system provides the app's storage location.
 
 ## Data and security
 
