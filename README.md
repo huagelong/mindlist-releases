@@ -50,6 +50,12 @@ Break a larger goal into steps and track them on a board. New projects start wit
 
 Keep briefs, decisions, and the details behind your tasks. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
 
+Export labels, reminders, and error messages use your app language. If you switch languages while deleting a task, testing a connection, or running a backup, the full error message appears in the new language. Connection test errors include the HTTP status code when available. Existing errors in the sign-in form, sync settings, project editor, and attachment size settings also switch languages. You can keep your entries without submitting the form again.
+
+If an image is too large to add to a task or collection, MindList shows the file name and size limit. When you check for updates, MindList tells you if the request timed out, you sent too many requests, or the service is unavailable.
+
+MindList uses your language for the default columns of new projects and the titles of task copies. Existing titles and columns stay unchanged.
+
 Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content. The media library offers grid and list views, search, and source filters.
 
 On desktop, notes, tasks, and collection entries share the content width setting in dialogs, fullscreen editors, and the collection workspace. The editing area is centered and limited to 800 dp by default; choose Full width in Settings to use the available space.
