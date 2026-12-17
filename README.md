@@ -4,9 +4,11 @@
 
 Manage tasks, projects, and notes in MindList. Plan tasks on the calendar, track projects on a board, and jot down ideas. Local features, including collections and the focus timer, are free and require no account. Your work is stored on your device by default, so you can work offline.
 
-**Free** lets you sync two devices per space using your own storage without an account. **Plus** permanently removes the custom sync device limit for a one-time payment. It does not include MindList cloud storage. **Pro** and **Ultimate** are monthly subscriptions with 1 GB and 10 GB of MindList cloud storage respectively. Both remove the custom sync device limit while active.
+**Free** lets you sync two devices per space using your own storage without an account. **Plus** permanently removes the custom sync device limit for a one-time payment ($19 early-bird on the web). It does not include MindList cloud storage. **Pro** and **Ultimate** offer monthly or annual subscriptions with 5 GB and 50 GB of MindList cloud storage respectively, save 25% on annual billing, and include a 14-day free trial. Both remove the custom sync device limit while active.
 
 Account access uses email and a password, with email verification and password reset.
+
+If your only active plan is a gift from MindList, the account page explains that you won't be charged when it expires. For paid subscriptions, select **Manage subscription** to manage auto-renewal. On the web, **Subscriptions and billing** lists a link for each store where you have an active subscription. Cancel automatic renewals in each store before deleting your account. Dodo subscribers can also update their payment method through Dodo.
 
 A separate **Plus** purchase stays active after a subscription expires. In builds with offline licensing, each device can use unlimited custom sync for up to 24 hours after each online check during the first 30 days after purchase. Temporary access ends at the 30-day mark. Each device then needs one successful online check to save a permanent license. Custom sync can verify that license locally and still needs access to your own storage. Sign in again after switching devices, reinstalling the app, or signing out. MindList checks for refunds when you sign in. If a network problem interrupts the check, MindList retries during the next custom sync. You can keep using a valid local license in the meantime.
 
@@ -14,11 +16,13 @@ When you register, MindList saves the approximate country or region of your conn
 
 Under **Settings → Privacy and security**, you can turn off **Usage statistics**. The first notice explains what MindList collects and lets you turn reporting off before anything is sent. When enabled, MindList reports the app version, operating system version, and architecture. The server also records the connection’s public IP and approximate region. Administrators can view charts for daily activity and first launches, along with breakdowns by client platform, app version, and approximate region.
 
-Verification and password-reset emails explain where to enter the code, how long it is valid, and what to do if you did not request it.
+To verify your email or reset your account password, enter the 6-digit code from your email within 5 minutes. If the email doesn’t arrive, check your spam folder before requesting a new code.
 
 ## What you can do
 
-MindList opens directly into your workspace. The first time you open the Inbox, a guide shows you where to add a task. The task editor and project board show you how to set deadlines and move work between columns. Each guide has up to four steps and shows relevant keyboard shortcuts on desktop. Select Skip at any time. To see the tips again, go to Settings → About → Show guides again.
+Select Configure sync in the first Inbox tip to choose official sync or your own cloud storage. You can also work locally and open Settings → Sync later. Use the same encryption password on all devices. Sync the original device first. Once it succeeds, sync the other device and check a recently edited task. If something goes wrong, check the sync logs for errors.
+
+The Inbox shows you how to add your first task and work with several tasks at once. The task editor explains how to set up recurring tasks, and the calendar shows where to copy your weekly report. Desktop tips include keyboard shortcuts. Select Skip to end a page’s guide. To see the tips again, go to Settings → About → Show guides again.
 
 Screenshots show the current Windows interface with English sample content. The website provides screenshots for all nine interface languages, including the focus timer.
 
@@ -26,29 +30,45 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 ### Inbox and tasks
 
-Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly; completing it creates the next future occurrence. Search your tasks or filter them by project, tag, priority, and date.
+Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Inbox and All Tasks show the earliest unfinished occurrence of each series. Check it off to see the next one. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
 
-On desktop, double tap Shift to search across tasks, projects, collections, entries, and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
+In All Tasks, you can permanently delete tasks completed more than 7, 30, or 90 days ago. This includes tasks hidden by the current search or filters. Check the count before confirming. You can’t undo this action.
+
+Permanently deleting a task also removes its attachments. Linked notes are kept. For recurring tasks, **This and following tasks** deletes unfinished occurrences and their attachments from that date onward. Completed tasks are kept.
+
+Task tag counts exclude archived tasks. Deleting a tag removes it from archived tasks too. The tasks are kept.
+
+On desktop, press Shift twice to open global search. With the search field empty, you can create a task, write a note or open the calendar. Type a keyword to search tasks, projects, collections, entries and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
 
 New and existing tasks use the same single-column editor on desktop and mobile: project, column, due date, priority, recurrence, and tags sit above the rich-text editor. The properties area scrolls when needed to leave room for writing, and the save button stays above the mobile keyboard. Changes save automatically, and Save and close saves any remaining edits before returning to the list.
 
-Select the due date in the task editor to set the date and time together. MindList displays full dates as yyyy/MM/dd. The picker opens below the due date on desktop and from the bottom of the screen on mobile. Select the × beside the due date to clear it.
+Type “Submit report tomorrow at 10 am” in the task title. MindList detects and saves the due date on your device. Check the preview and select **Due date** to adjust it. Choose when to receive notifications in **Settings → Deadline reminders**.
+
+Select the due date in the task editor to set the date and time together. Enter dates as yyyy/MM/dd and times in 24-hour format (00:00 to 23:59). The picker opens below the due date on desktop and from the bottom of the screen on mobile. Select the × beside the due date to clear it.
 
 <img src="screenshots/inbox.png" alt="MindList task inbox" width="760">
 
 ### Projects
 
-Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns; you can change the columns and move tasks between them. Archive projects and tasks when you no longer need them in your active workspace.
+Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. When deleting a column that still has tasks, choose where to move them first. Open Archive to restore archived projects and tasks or delete them permanently. Archiving a project leaves its tasks in their current lists. Permanently deleting a project removes all its tasks, including archived ones, and their attachments. Linked notes are kept.
 
 <img src="screenshots/board.png" alt="MindList project board" width="760">
 
 ### Notes
 
-Keep briefs, decisions, and the details behind your tasks. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
+Keep briefs, decisions, and the details behind your tasks. Set separate size limits for images and other files under Settings → Application → Image and attachment size limits. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
 
-Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content. The media library offers grid and list views, search, and source filters.
+Export labels, reminders, and error messages use your app language. If you switch languages while deleting a task, testing a connection, or running a backup, the full error message appears in the new language. Connection test errors include the HTTP status code when available. Existing errors in the sign-in form, sync settings, project editor, and attachment size settings also switch languages. You can keep your entries without submitting the form again.
+
+If an image is too large to add to a task or collection, MindList shows the file name and size limit. When you check for updates, MindList tells you if the request timed out, you sent too many requests, or the service is unavailable.
+
+MindList uses your language for the default columns of new projects and the titles of task copies. Existing titles and columns stay unchanged.
+
+Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content. The media library offers grid and list views. In Media library, search by file name or source title, or filter by task, note or collection entry. Deleting an attachment also removes it from its source, including any copies of the image embedded in the text.
+
+In Statistics, the completion rate is the percentage of unarchived tasks you’ve completed. The date range applies only to the task and note activity chart. Each item counts once per day, even if you created, edited and completed it that day.
 
 On desktop, notes, tasks, and collection entries share the content width setting in dialogs, fullscreen editors, and the collection workspace. The editing area is centered and limited to 800 dp by default; choose Full width in Settings to use the available space.
 
@@ -60,7 +80,7 @@ To create a heading, type one to six `#` characters at the start of a line and p
 
 ### Collections
 
-Keep meeting agendas, handoff notes, reference material, and checklists together in collections.
+Keep meeting agendas, handoff notes, reference material, and checklists together in collections. Before deleting a collection, check the total in the confirmation dialog. Deleting it removes every entry and attachment, including those hidden by search.
 
 Switch between a collection board, a cross-collection list sorted by recent updates, and a workspace for one collection at a time. The workspace shows entries in their saved order. On wide screens, edit rich text, images, and attachments directly in the right pane; changes are saved before switching entries, collections, or views. Smaller screens use the entry editor dialog.
 
@@ -70,11 +90,11 @@ On mobile, tap tabs or swipe left and right to switch between Today and Calendar
 
 ### Calendar
 
-Put deadlines and next steps on the calendar and see your plans by month. You can also copy a summary of what you completed this week.
+View your plans by month. The weekly report groups unarchived tasks completed this Monday through Sunday by project. Selecting another date keeps the report on the current week. MindList creates recurring tasks for a rolling 30-day period starting today. Edit or check off each occurrence separately. A gray repeat icon marks a read-only preview. You can stop repeating a task and keep the occurrences already created.
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
-Tasks with due times can remind you about an hour beforehand. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running. On Android, iOS, and macOS, open Settings → Permissions to check whether MindList can send notifications and use the microphone. Voice input is recognized on your device and inserts text directly into what you are editing.
+By default, MindList reminds you one hour before a task is due and again at the due time. In Settings → Deadline reminders, change the lead time or turn off either reminder independently. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running. On Android, iOS, and macOS, open Settings → Permissions to check whether MindList can send notifications and use the microphone. In Settings → Application → Voice input, choose the recognition language and model. Select “Download required models and enable” to get any missing files. The desktop New task window currently has no microphone button.
 
 The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, and Portuguese. Light, dark, and several additional appearance themes are available.
 
@@ -82,7 +102,9 @@ The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop 
 
 ### Focus timer
 
-Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. You can change the focus and break lengths, and save special dates with reminders. To set the date for a special day, select its date field and pick a day on the calendar.
+Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. In Timer settings, choose how long to focus and rest, how many pomodoros to complete before a long break and how many to aim for each day. You can also turn on alerts for the end of each focus session or break. Clearing focus history resets your totals and keeps the linked tasks.
+
+In Special days, select the date field to open the calendar. Advance and same-day reminders are scheduled for 9 AM local time. Set the number of days to 0 to turn off advance reminders. You can turn same-day reminders on or off separately.
 
 <img src="screenshots/focus-en.png" alt="MindList focus timer" width="760">
 
@@ -90,10 +112,24 @@ Start a 25-minute pomodoro or count up from zero. Link a task if you want to tra
 
 Tasks, notes, attachments, and collections are stored on your current device. Without sync enabled, they stay there. For sync across devices, choose one of these options:
 
-- **Official cloud storage.** To view subscription options, open **MindList account** from sync settings. Sign up with an email address and choose Pro (1 GB) or Ultimate (10 GB). See the [MindList website](https://mindlist.devinghub.com/#pricing) for web pricing. Checkout shows the final price. Subscribe through the in-app payment page on desktop or the respective app store on mobile when available. In the web dashboard, open **Subscriptions and billing** to find the payment portal or purchase history for your channel. Where Dodo billing is enabled, subscribers can switch between 1 GB and 10 GB on the account page. The updated account page shows the subscription status, why a change is blocked, and what to do next. Check again requests a fresh plan preview. Subscriptions scheduled to end can change plans while paid time remains and will keep automatic renewal off. An active subscription removes the device limit for custom sync. If you already use official sync and your account has no active subscription, sync settings shows **Paused**. You can configure custom sync from the same page. Automatic sync checks for changes when the app opens and at the interval you set.
-- **Your own cloud storage.** Connect AWS S3, Cloudflare R2, Alibaba Cloud OSS, Tencent Cloud COS, or another S3-compatible service. Enter the connection details and test them before saving. The Free plan supports two devices per space. Your storage provider may charge for storage. Buy Plus once to remove the custom sync device limit permanently. Official cloud storage is sold separately. See the [MindList website](https://mindlist.devinghub.com/#pricing) for the web price. On desktop, accounts with an active subscription or a one-time purchase show My plan, which opens the account dashboard without another sign-in. Accounts without either show View purchase options, which opens the web plan page. The card highlights your current plan and groups the plan and subscription controls, with an explanation of where to manage payments and renewals. The app writes files directly to your provider.
+- **Official cloud storage.** To view subscription options, open **MindList account** from sync settings. Sign up with an email address and choose Pro (5 GB) or Ultimate (50 GB), billed monthly or annually with a 14-day free trial. See the [MindList website](https://mindlist.devinghub.com/#pricing) for web pricing. Checkout shows the final price. Subscribe through the in-app payment page on desktop or the respective app store on mobile when available. In the web dashboard, open **Subscriptions and billing** to find the payment portal or purchase history for your channel. Where Dodo billing is enabled, subscribers can switch between 5 GB and 50 GB or upgrade from monthly to annual on the account page. The updated account page shows the subscription status, why a change is blocked, and what to do next. Check again requests a fresh plan preview. Subscriptions scheduled to end can change plans while paid time remains and will keep automatic renewal off. An active subscription removes the device limit for custom sync. If you already use official sync and your account has no active subscription, sync settings shows **Paused**. You can configure custom sync from the same page. Automatic sync checks for changes when the app opens and at the interval you set.
+- **Your own cloud storage.** Connect AWS S3, Cloudflare R2, Alibaba Cloud OSS, Tencent Cloud COS, or another S3-compatible service. Enter your connection details and select **Test connection**. MindList checks that it can list, upload, download and delete files. It also checks the downloaded content and verifies overwrite protection. When the test passes, select **Save configuration**. After each save, select **Enable** next to your storage settings to turn on custom sync. Select **Pause** to stop syncing without losing your storage settings or schedule. Select **Edit configuration** to change them. The Free plan supports two devices per space. Your storage provider may charge for storage. Buy Plus once to remove the custom sync device limit permanently. Official cloud storage is sold separately. See the [MindList website](https://mindlist.devinghub.com/#pricing) for the web price. On desktop, accounts with an active subscription or a one-time purchase show My plan, which opens the account dashboard without another sign-in. Accounts without either show View purchase options, which opens the web plan page. The card highlights your current plan and groups the plan and subscription controls, with an explanation of where to manage payments and renewals. The app writes files directly to your provider.
+
+To unbind a device, open **Settings → Sync → Sync devices** on another device linked to the same space. Select **Unbind** next to the device you want to remove and check its name and ID before confirming. If your current device isn’t linked, the list explains why the button is unavailable. The device stops syncing and can’t rejoin automatically. It keeps its projects, tasks and notes. Clearing custom sync settings removes saved connection details and access keys from this device and keeps existing device links.
+
+Under **Storage usage**, **Clear local cache** removes cached copies of attachments on this device. **Remove old cloud files** creates a local backup before deleting unused sync files from the cloud. Custom sync also syncs your changes before cleanup.
+
+If you use custom sync on more than two devices, a linked device can reuse a successful online plan check for up to 10 minutes while you stay signed in. Restarting the app doesn't reset the timer. The cached result expires when your subscription ends or you sign out. Linking a new device requires a fresh check.
 
 Pending edits are combined into batches to reduce network round trips. Edits made while sync is running wait for the next sync. Official uploads retry temporary connection failures and keep unconfirmed edits for a later attempt if retries fail.
+
+When there are no pending edits, MindList can check for cloud updates while verifying local files. On supported servers, manual official sync combines four checks into one request when the device has a recent sync history. New changes and missing attachments are transferred as needed. Custom S3 storage continues to use direct requests.
+
+When connecting directly to the official account service, MindList can try multiple addresses returned by your device. It uses the first connection that passes security checks and remembers that address for five minutes on the same network. After you switch networks, MindList checks again when it opens a new connection.
+
+When the server provides timing details for a manual official sync, the sync log shows the Cloudflare location and how long account verification, subscription checks, and cloud reads took. The network estimate also includes client processing and other delays.
+
+If you restart MindList within 10 minutes of verification, official sync can reuse read access while your subscription and credentials remain valid. Refreshing credentials for the same account and storage location can reuse open connections. The sync log includes preparation in the total time and shows how long authorization, connection setup, and data transfer took. If your subscription has expired, the sync status and log show the failure even before any files are transferred.
 
 When recovering interrupted sync, MindList checks which edits were already published to avoid discarding later local edits. Conflicts with changes published by another device still favor the remote version.
 
@@ -105,21 +141,26 @@ Account overview in the web dashboard shows your plan, expiry date, payment chan
 
 The Dodo admin page shows the payment environment set by the Worker deployment.
 
-Official storage offers six R2 locations. You can choose and save a location right away or wait for MindList to recommend the fastest one for your device. Existing encrypted files are copied before the switch; if the move fails, the original location remains in use.
+Official storage offers six R2 locations. You can choose a location right away or compare the time it takes to upload and download a test file in each region. A lower time in milliseconds means a faster transfer. Existing encrypted files are copied before the switch; if the move fails, the original location remains in use.
 
-If an app update changes the sync data format, an older cloud space may need force alignment before normal sync resumes. In sync settings, choose **Force-align sync**, then select the data to keep: this device or the remote space. MindList creates an encrypted local backup first; data found only on the other side will be replaced.
+If MindList reports an older cloud sync format, back up each device first. Open **Settings → Sync → Overwrite synced data → Choose data to keep**. Select the copy on this device or in the cloud. MindList creates an encrypted backup on this device first. Changes saved only on the side you overwrite will be lost.
 
-On Windows, macOS, and Linux, you can choose the local data folder. On mobile, the operating system provides the app's storage location.
+On Windows, macOS, and Linux, choose an empty local folder under Settings → Data storage location. Quit and reopen MindList to copy your data, attachments, backups and speech models. MindList uses the new folder once copying finishes and keeps the original files. On mobile, the operating system provides the app's storage location.
 
 ## Data and security
 
 - **Backups and synced files are encrypted.** Set an encryption password to protect local backups, exported backups, and files uploaded to official or personal cloud storage. The password is kept in the current device's secure storage. MindList cannot see or reset it.
-- **Your account password is separate.** An account password can be reset by email. If you lose the encryption password, you cannot restore the backups and cloud copies it protected. After changing it, new backups and sync use the new password; older backups still need the old one.
-- **Restoring a backup requires its password.** MindList explains what will be affected and backs up your current data before replacing it.
+- **Your account password is separate.** An account password can be reset by email. If you lose the encryption password, you cannot restore the backups and cloud copies it protected. Changing the encryption password affects only this device. Keep the old password to open existing backups and sync with cloud data encrypted with it.
+- **MindList only supports `.mindlist` backup files.** Open **Settings → Backup & import**, select **Choose backup file**, enter the encryption password used to create the backup and review the preview. When you confirm an import or restore, MindList backs up the data on this device before replacing it. If sync is on, the next successful sync also replaces your cloud data.
 - **Official storage holds encrypted content.** MindList can see your email, plan, storage use, and connected devices, but cannot read your tasks, notes, or attachments. If the space fills up, you can still view existing content; uploads resume after you free space or upgrade. Deleting an account removes its registered encrypted files from official storage but does not delete local data or files in storage you own. Manage Google Play and App Store subscriptions through those stores.
 - **Your storage provider receives encrypted files.** Storage credentials stay in the device's secure storage and are not included in backups. Clearing sync settings disconnects that device without deleting cloud files.
 - **Sync connections use encryption by default.** An unencrypted address is allowed only on a local network after explicit confirmation. If two devices edit the same item at once, the version that syncs first is kept; the other unsynced change can be overwritten. The sync log records the conflict.
-- **Working data on the device is not fully encrypted.** Set an operating-system screen lock and protect the local data folder. The separate "private" setting hides marked projects, notes, and folders from casual viewing, but project names and note titles remain visible. Its password is set per device, cannot be recovered, and does not protect copied data files. Closing the app locks private content again.
+- **Track sync progress.** Open Settings → Sync → View sync logs. Use the run ID to follow downloads, attachment decryption, database merges, and uploads. The log records time spent verifying the encryption passphrase and checking local attachments, even when nothing has changed. For custom sync, the log shows the number of account and storage requests, time spent on authorization, and whether the app used a cached result. For direct connections, it also shows time spent on DNS lookup, connection setup, the TLS handshake, and waiting for a response. It records large batches at intervals. You can export the last 30 days of logs as text.
+- **Fewer account checks.** Linked devices can reuse an online authorization for up to 10 minutes within the same session, until the subscription expires. Each sync still checks the cloud device list. If nothing changed, you can refresh storage usage manually in sync settings.
+- **Check format compatibility.** A successful connection test confirms storage access. If sync fails because the cloud uses a newer format, the log shows both format versions. Back up local changes and update MindList on this device to a compatible version.
+- **Faster first sync after restarting.** Windows, macOS, Linux, and Android use system encryption libraries when available. Your sync settings and existing data stay the same.
+- **Recover after a connection loss.** While MindList is in the foreground, it schedules up to three retries after a temporary network error. Reconnecting on Android or getting a new network address on Windows, macOS, or Linux can trigger a pending retry sooner. Password and format errors need your attention. Check the sync log for details.
+- **Working data on the device is not fully encrypted.** Set an operating-system screen lock and protect the local data folder. The separate "private" setting hides marked projects, notes, and folders from casual viewing, but project names and note titles remain visible. Its password is set per device, cannot be recovered, and does not protect copied data files. To change your private password, enter the current private password for this device, select **Next** and enter the new one twice. With “Current item only”, the item locks again when you leave it. If you choose a duration, all private content stays unlocked for that long. Select “Lock now” or quit the app to lock all private content.
 - **Voice recordings are temporary.** Audio used for recognition is not saved or uploaded. Runtime logs stay on your device and are not sent automatically.
 
 ## Download
@@ -152,13 +193,19 @@ New releases use `8000 + GITHUB_RUN_NUMBER` as the build number. The workflow ch
 
 Enter the product IDs for Pro, Ultimate and optionally Plus on the Google Play and App Store pages in the MindList admin dashboard. Deploy the product API before releasing the updated app. After that, reopen or refresh the account page to pick up changes. No GitHub product variables or rebuilds are needed. Older versions still use their built-in IDs.
 
+If the store shows a purchase that’s missing from MindList, don’t buy it again. Sign in with the same store and MindList accounts you used to buy it. Open **MindList account** and tap **Restore purchase**. Refunded orders can’t be restored.
+
+Google Play license testers can verify subscriptions and Plus on production. Test purchases don’t appear in paid orders or revenue reports. Test Plus purchases only work online.
+
+The admin site shows management tools only. Open **All orders** to filter by channel or search by full email address, MindList order ID or payment provider transaction ID. The **Test** tab includes the current status of Google Play test access. For your own plan, orders and security settings, use your [MindList account](https://mindlist.devinghub.com/app).
+
 For offline licensing, save the Ed25519 signing private key in the admin dashboard under System settings. Set the repository variable `MINDLIST_BUYOUT_PUBLIC_KEY` to the matching Base64-encoded 32-byte raw public key. For manual builds, pass the public key with the same `--dart-define` name.
 
 Google Play internal test bundles are built locally from the private source repository with `tool/build_play_test_bundle.ps1`, using the original upload key. Maintainers upload the signed AAB to Play Console. This public repository does not build or publish Play test bundles.
 
 Repository secrets `MINDLIST_SOURCE_TOKEN` (read-only access to the private source repository), `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, and `ANDROID_KEY_PASSWORD` are required. Repository variable `ANDROID_KEY_ALIAS` is also required. R2 distribution also requires secrets `RELEASE_R2_ACCESS_KEY_ID`, `RELEASE_R2_SECRET_ACCESS_KEY`, `RELEASE_INGEST_TOKEN`, and variables `RELEASE_R2_ENDPOINT`, `RELEASE_R2_BUCKET`, `RELEASE_DOWNLOAD_ORIGIN`, `MINDLIST_RELEASE_API`. Configure the same ingestion token and download origin on the Worker and apply D1 migration `0044` before deployment. Use separate release buckets for staging and production. The workflow uses this repository's `GITHUB_TOKEN` to write the Release. Build caches and intermediate build artifacts are not retained; the Pages workflow uses a site artifact. Temporary build files are removed with the hosted runners. Published Release packages remain available for download.
 
-The Windows installer installs for the current user and normally needs no administrator permission. An "Unknown publisher" warning may appear because the installer does not yet have a commercial code-signing certificate. On Android, download the APK and follow the system's installation prompts.
+The Windows installer defaults to `%ProgramFiles%\MindList` and requests administrator permission when it starts. An "Unknown publisher" warning may appear because the installer does not yet have a commercial code-signing certificate. On Android, download the APK and follow the system's installation prompts.
 
 Set R2 build retention under **System settings → Release settings**. The default is three complete builds, with a minimum of one, including the current public build. Changes apply on the next build registration. A limit of one also keeps the incoming build while it awaits confirmation. GitHub packages and published notes remain available after R2 cleanup. No fixed per-platform latest package links or new Pages `latest.json` are generated. Before tagging, maintainers fill in the nine language sections in `docs/release-notes/vX.Y.Z.md` in the source repository. That file supplies the GitHub Release body and the initial notes for desktop and direct Android downloads. Retries preserve dashboard edits. The website and apps show notes in the selected language. Google Play and App Store notes are entered separately. The website shows the most recent 50 confirmed records.
 
