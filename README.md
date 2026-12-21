@@ -38,7 +38,11 @@ Permanently deleting a task also removes its attachments. Linked notes are kept.
 
 Task tag counts exclude archived tasks. Deleting a tag removes it from archived tasks too. The tasks are kept.
 
-On desktop, press Shift twice to open global search. With the search field empty, you can create a task, write a note or open the calendar. Type a keyword to search tasks, projects, collections, entries and notes. Use the arrow keys to choose a result and Enter to open it. Matching text is highlighted after opening, with the first match brought into view. Highlights clear when you start editing or leave the content. Page searches still filter the current list.
+On desktop, press Shift twice to open global search. With the search field empty, you can create a task, write a note or open the calendar. Enter a keyword to find tasks, projects, collections, collection items and notes. Select a result with the up and down arrows and press Enter to open it. MindList highlights matches and scrolls to the first one. Highlights clear when you start editing or leave the content.
+
+Global search shows up to 100 results for the selected category. Choose All to include other categories or use a more specific keyword to narrow the list. The search field on each page filters only the current list.
+
+To find archived tasks or projects, open Archive. Search Tasks by task title or project name. Search Projects by name or description.
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
 
@@ -48,17 +52,27 @@ Type “Submit report tomorrow at 10 am” in the task title. MindList detects a
 
 Select the due date in the task editor to set the date and time together. Enter dates as yyyy/MM/dd and times in 24-hour format (00:00 to 23:59). The picker opens below the due date on desktop and from the bottom of the screen on mobile. Select the × beside the due date to clear it.
 
+00:00 is the start of the selected day. The last minute is 23:59. For example, if a task is due at 00:00 on Friday, the one-hour reminder is set for 23:00 on Thursday.
+
 <img src="screenshots/inbox.png" alt="MindList task inbox" width="760">
 
 ### Projects
 
-Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. When deleting a column that still has tasks, choose where to move them first. Open Archive to restore archived projects and tasks or delete them permanently. Archiving a project leaves its tasks in their current lists. Permanently deleting a project removes all its tasks, including archived ones, and their attachments. Linked notes are kept.
+Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. Dragging a task into a done column marks it as complete. Turning an existing column into a done column leaves the tasks already in it unchanged.
+
+In Manage board columns, choose where to move the tasks before deleting a column. MindList moves every task in the column, including archived tasks and those hidden by filters, then permanently deletes the original column. Tasks keep their completion and archive status.
+
+Open Archive to restore archived projects and tasks or delete them permanently. Archiving a project leaves its tasks in their current lists. Permanently deleting a project removes all its tasks, including archived ones, and their attachments. Linked notes are kept.
 
 <img src="screenshots/board.png" alt="MindList project board" width="760">
 
 ### Notes
 
 Type the note title on the first line and the body below it. MindList saves changes automatically. Use headings, lists, tables, images, and attachments, and export notes as PDF, Word, Markdown, or HTML.
+
+MindList does not encrypt exported notes. Anyone with the file can open it. MindList includes local images from the note. Save other attachments separately. Markdown keeps links to online images. PDF, HTML and Word files show a message in place of each online image.
+
+On desktop, drop .md or .markdown files onto the notes list to create one note per file. If only some files import successfully, check the file named in the message. Retry only the failed files to avoid duplicate notes.
 
 Organize notes in folders or filter them by tag. Open **Filter notes by tag**, then search for and select a tag. Choose **All tags** to clear the tag filter.
 
@@ -70,9 +84,21 @@ When you check for updates, MindList tells you if the request timed out, you sen
 
 MindList uses your language for the default columns of new projects and the titles of task copies. Existing titles and columns stay unchanged.
 
-Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content. The media library offers grid and list views. In Media library, search by file name or source title, or filter by task, note or collection entry. Deleting an attachment also removes it from its source, including any copies of the image embedded in the text.
+Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content.
 
-In Statistics, the completion rate is the percentage of unarchived tasks you’ve completed. The date range applies only to the task and note activity chart. Each item counts once per day, even if you created, edited and completed it that day.
+The media library offers grid and list views. In **Media library**, search by file name or source title, or filter by task, note or collection entry. Locked private attachments stay out of search results. Clear the search field, select **Unlock to view** and search again.
+
+Select an image to preview it. Selecting another file opens it in the default app on desktop or brings up the save dialog on mobile. Choose **Save a copy** to keep a separate file.
+
+Choose **Open task**, **Open note** or **Open collection entry** to see where the file is attached. Permanently deleting an attachment from the media library also removes it from its source, including any instances of the image in the text. The task, note or entry remains.
+
+Select a saved image in the text of an existing task, note or collection entry and choose Remove image. If you removed it by mistake, choose Undo before the message disappears.
+
+Check the file name before deleting a saved attachment from a task or collection entry. Choosing Permanently delete removes it immediately. Discarding your edits won’t bring it back. To delete a file attached to a note, use the Media library.
+
+In Statistics, the completion rate is the percentage of unarchived tasks you’ve completed. One chart shows how many tasks you completed each day for the last 14 days. Another adds up completed tasks for each day of the week over the last 90 days, including weekends.
+
+Changing the date range affects only the task and note activity chart. It uses the creation date, the last edit date and, for tasks, the completion date. Each item counts once per day.
 
 On desktop, **Settings → Editor → Content width** applies to notes, tasks and collection entries in dialogs, full-screen editors and the collection workspace. The default, **Limited line width**, centers the text in a column up to 800 logical pixels wide. Choose **Full width** to use the available space.
 
@@ -100,7 +126,9 @@ View your plans by month. The weekly report groups unarchived tasks completed th
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
-By default, MindList reminds you one hour before a task is due and again at the due time. In Settings → Deadline reminders, change the lead time or turn off either reminder independently. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running.
+Reminders apply to unfinished tasks with a deadline. Archived tasks are excluded. By default, MindList reminds you one hour before the deadline and again when the task is due. To stop both reminders, turn off Remind at deadline and set Remind before deadline to Off.
+
+In Settings → Deadline reminders, choose how early to be reminded. On mobile, scheduled reminders can appear while the app is closed. If you miss a reminder, check that your system allows notifications from MindList. On Windows and Linux, keep MindList running.
 
 On Android, iOS and macOS, go to **Settings → Permissions** to check notification and microphone access. Select a permission marked **Not allowed** and follow the system prompts. If you see **Unknown**, check the permissions for MindList in system settings.
 
@@ -109,6 +137,10 @@ Under **Settings → Application → Voice input**, you can choose the recogniti
 The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish and Portuguese. Choose Warm Clay, Blueprint, Aqua or Ink under **Settings → Application → Theme template**. The theme button at the top of the window switches between light and dark modes.
 
 On Windows, turn on **Settings → Desktop → Keep running when the window closes**. Click the MindList icon near the clock to reopen the window. To quit, right-click the icon and choose **Quit**. To change the shortcut for minimizing or showing the window, go to **Settings → Application → Keyboard shortcuts**, click the shortcut, press the new keys together and select **Save**.
+
+By default, press G and then F within one second to open the focus timer. Press G and then M to open the media library. Keyboard shortcut help shows your current keys.
+
+In Inbox, Today and All tasks, the default Ctrl+A shortcut (⌘A on Mac) selects all tasks that match the current filters across all pages. Press it again to clear the selection. Exported .mindlist backups include your custom shortcuts.
 
 The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop guides with screenshots generated from the current app in each interface language. Each chapter links back to the guide and has a topic menu. Select a screenshot to view it at full size. Open Help in the app to see the guide in your selected language.
 
@@ -143,7 +175,7 @@ Assistants cannot read private items. They may send content you allow them to re
 
 ## Where your data lives
 
-Tasks, notes, attachments, and collections are stored on your current device. Without sync enabled, they stay there. For sync across devices, choose one of these options:
+Tasks, notes, attachments, and collections are stored on your current device. With sync off, MindList does not sync this content to the cloud. Your AI assistant permissions still control what assistants can read. For sync across devices, choose one of these options:
 
 - **Official cloud storage.** To view subscription options, open **MindList account** from sync settings. Sign up with an email address and choose Pro (5 GB) or Ultimate (50 GB), billed monthly or annually with a 14-day free trial. See the [MindList website](https://mindlist.devinghub.com/#pricing) for web pricing. Checkout shows the final price. Subscribe through the in-app payment page on desktop or the respective app store on mobile when available. In the web dashboard, open **Subscriptions and billing** to find the payment portal or purchase history for your channel. Where Dodo billing is enabled, subscribers can switch between 5 GB and 50 GB or upgrade from monthly to annual on the account page. The updated account page shows the subscription status, why a change is blocked, and what to do next. Check again requests a fresh plan preview. Subscriptions scheduled to end can change plans while paid time remains and will keep automatic renewal off. An active subscription removes the device limit for custom sync. If you already use official sync and your account has no active subscription, sync settings shows **Paused**. You can configure custom sync from the same page. Automatic sync checks for changes when the app opens and at the interval you set.
 - **Your own cloud storage.** Connect AWS S3, Cloudflare R2, Alibaba Cloud OSS, Tencent Cloud COS, or another S3-compatible service. Enter your connection details and select **Test connection**. MindList checks that it can list, upload, download and delete files. It also checks the downloaded content and verifies overwrite protection. When the test passes, select **Save configuration**. After each save, select **Enable** next to your storage settings to turn on custom sync. Select **Pause** to stop syncing without losing your storage settings or schedule. Select **Edit configuration** to change them. The Free plan supports two devices per space. Your storage provider may charge for storage. Buy Plus once to remove the custom sync device limit permanently. Official cloud storage is sold separately. See the [MindList website](https://mindlist.devinghub.com/#pricing) for the web price. On desktop, accounts with an active subscription or a one-time purchase show My plan, which opens the account dashboard without another sign-in. Accounts without either show View purchase options, which opens the web plan page. The card highlights your current plan and groups the plan and subscription controls, with an explanation of where to manage payments and renewals. The app writes files directly to your provider.
@@ -184,7 +216,17 @@ On Windows, macOS, and Linux, choose an empty local folder under Settings → Da
 
 - **Backups and synced files are encrypted.** Set an encryption password to protect local backups, exported backups, and files uploaded to official or personal cloud storage. The password is kept in the current device's secure storage. MindList cannot see or reset it.
 - **Your account password is separate.** An account password can be reset by email. If you lose the encryption password, you cannot restore the backups and cloud copies it protected. Changing the encryption password affects only this device. Keep the old password to open existing backups and sync with cloud data encrypted with it.
-- **MindList only supports `.mindlist` backup files.** Open **Settings → Backup & import**, select **Choose backup file**, enter the encryption password used to create the backup and review the preview. When you confirm an import or restore, MindList backs up the data on this device before replacing it. If sync is on, the next successful sync also replaces your cloud data.
+- **MindList only supports `.mindlist` backup files.** Open **Settings → Backup & import**. Select **Export encrypted backup** and choose a folder for the encrypted `.mindlist` file. **Back up now** saves a copy on this device.
+
+  MindList keeps up to 10 manual and automatic backups in total. Adding another deletes the oldest one.
+
+  Select **Choose backup file** and open a `.mindlist` file. Enter the encryption password used to create it. Check the backup date, time and item counts before selecting **Import**.
+
+  To restore a backup from this device, check its date and time under **Local backups**, select **Restore** and enter the encryption password used to create it.
+
+  Before importing or restoring, MindList automatically backs up your data using this device’s current encryption password. It then replaces the data on this device with the selected backup. To get your previous data back, restore the automatic backup under **Local backups**.
+
+  If sync is on, MindList will try to sync as soon as it replaces the data on this device. A successful sync replaces your cloud data. Changes saved only in the cloud will be lost. Other devices will receive the changes when they next sync.
 - **Official storage holds encrypted content.** MindList can see your email, plan, storage use, and connected devices, but cannot read your tasks, notes, or attachments. If the space fills up, you can still view existing content; uploads resume after you free space or upgrade. Deleting an account removes its registered encrypted files from official storage but does not delete local data or files in storage you own. Manage Google Play and App Store subscriptions through those stores.
 - **Your storage provider receives encrypted files.** Storage credentials stay in the device's secure storage and are not included in backups. Clearing sync settings disconnects that device without deleting cloud files.
 - **Sync connections use encryption by default.** An unencrypted address is allowed only on a local network after explicit confirmation. If two devices edit the same item at once, the version that syncs first is kept; the other unsynced change can be overwritten. The sync log records the conflict.
@@ -193,7 +235,13 @@ On Windows, macOS, and Linux, choose an empty local folder under Settings → Da
 - **Check format compatibility.** A successful connection test confirms storage access. If sync fails because the cloud uses a newer format, the log shows both format versions. Back up local changes and update MindList on this device to a compatible version.
 - **Faster first sync after restarting.** Windows, macOS, Linux, and Android use system encryption libraries when available. Your sync settings and existing data stay the same.
 - **Recover after a connection loss.** While MindList is in the foreground, it schedules up to three retries after a temporary network error. Reconnecting on Android or getting a new network address on Windows, macOS, or Linux can trigger a pending retry sooner. Password and format errors need your attention. Check the sync log for details.
-- **Working data on the device is not fully encrypted.** Set an operating-system screen lock and protect the local data folder. The separate "private" setting hides marked projects, notes, and folders from casual viewing, but project names and note titles remain visible. Its password is set per device, cannot be recovered, and does not protect copied data files. To change your private password, enter the current private password for this device, select **Next** and enter the new one twice. With “Current item only”, the item locks again when you leave it. If you choose a duration, all private content stays unlocked for that long. Select “Lock now” or quit the app to lock all private content.
+- **Working data on the device is not fully encrypted.** Set an operating-system screen lock and protect the local data folder. The separate "private" setting hides marked projects, notes, and folders from casual viewing, but project names and note titles remain visible. Its password is set per device, cannot be recovered, and does not protect copied data files. To change your private password, enter the current private password for this device, select **Next** and enter the new one twice. Changing it locks all private content on this device.
+
+  By default, entering your private password unlocks all private content on this device for 5 minutes. You can also choose 1 minute, 15 minutes or “Until app exits”.
+
+  With “Current item only”, unlocking a project also unlocks its tasks. Unlocking a folder also unlocks its notes. If only the note is private, only that note unlocks.
+
+  Changes apply the next time you unlock. To lock all private content immediately, select “Lock now” or quit MindList.
 - **Voice recordings are temporary.** Audio used for recognition is not saved or uploaded. Runtime logs stay on your device and are not sent automatically.
 
 ## Download
