@@ -166,11 +166,12 @@ MindList keeps a local record of request hashes for the last 256 successful crea
 
 If another app is using port 17863, free the port and turn Allow local connections back on. If MindList can’t save the token or permissions, check your system’s secure storage and review the permissions. Then turn connections back on and update the token in each assistant.
 
-You can allow assistants that support MCP to do the following. They cannot delete content.
+You can allow assistants that support MCP to do the following. They cannot delete notes or attachments.
 
 - Create, edit and move tasks or mark them as complete or incomplete.
 - Create and edit projects or view task completion statistics.
 - Read and create notes. Before an assistant can add text to the end of a note, close the note in MindList.
+- Read or add images and file attachments in notes. Each of these four permissions is off by default. An image can replace a unique text reference in the note body without changing the rest of the note.
 - Read, create and rename collections or add entries to them.
 
 Assistants cannot read private items. They may send content you allow them to read to their model provider. Never paste the access token into a chat.
