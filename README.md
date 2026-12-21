@@ -122,9 +122,24 @@ In Special days, select the date field to open the calendar. Advance and same-da
 
 ### Connect an AI assistant
 
-On desktop, open **Settings → AI assistant connections** to enable the local MCP server. At first, assistants can only read tasks and projects. You can also allow them to create and edit tasks and projects, read and append to notes, create notes, manage collections, add entries or check task completion statistics.
+On desktop, open Settings → AI assistant connections. Turn on Allow local connections and follow the Connection guide in MindList. Quitting MindList disconnects the assistants.
 
-Follow the connection guide in Settings. The server runs only while MindList is open. It excludes private items and offers no delete tools. Your assistant may send authorized content to its model provider. Keep the access token out of chats.
+By default, assistants can only read tasks and projects. All assistants share these permissions. To allow edits, first allow reading the same content. Turning off read access also turns off editing. Reconnect your assistants after any change.
+
+If you have multiple MindList windows open, manage permissions and the token in the window where connections are on. To switch windows, turn off Allow local connections in the first window, then turn it on in the other. If MindList reports that permissions have changed, connections stay off. Review the updated permissions and turn connections on again.
+
+MindList keeps a local record of request hashes for the last 256 successful creations and note additions. If an assistant retries one of those actions with the same request ID and parameters, MindList skips the duplicate even after you switch windows or restart the app.
+
+If another app is using port 17863, free the port and turn Allow local connections back on. If MindList can’t save the token or permissions, check your system’s secure storage and review the permissions. Then turn connections back on and update the token in each assistant.
+
+You can allow assistants that support MCP to do the following. They cannot delete content.
+
+- Create, edit and move tasks or mark them as complete or incomplete.
+- Create and edit projects or view task completion statistics.
+- Read and create notes. Before an assistant can add text to the end of a note, close the note in MindList.
+- Read, create and rename collections or add entries to them.
+
+Assistants cannot read private items. They may send content you allow them to read to their model provider. Never paste the access token into a chat.
 
 ## Where your data lives
 
