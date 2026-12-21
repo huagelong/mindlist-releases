@@ -120,6 +120,12 @@ In Special days, select the date field to open the calendar. Advance and same-da
 
 <img src="screenshots/focus-en.png" alt="MindList focus timer" width="760">
 
+### Connect an AI assistant
+
+On desktop, open **Settings → AI assistant connections** to enable the local MCP server. At first, assistants can only read tasks and projects. You can also allow them to create and edit tasks and projects, read and append to notes, create notes, manage collections, add entries or check task completion statistics.
+
+Follow the connection guide in Settings. The server runs only while MindList is open. It excludes private items and offers no delete tools. Your assistant may send authorized content to its model provider. Keep the access token out of chats.
+
 ## Where your data lives
 
 Tasks, notes, attachments, and collections are stored on your current device. Without sync enabled, they stay there. For sync across devices, choose one of these options:
