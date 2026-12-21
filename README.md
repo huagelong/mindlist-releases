@@ -6,7 +6,7 @@ Manage tasks, projects, and notes in MindList. Plan tasks on the calendar, track
 
 **Free** lets you sync two devices per space using your own storage without an account. **Plus** permanently removes the custom sync device limit for a one-time payment ($19 early-bird on the web). It does not include MindList cloud storage. **Pro** and **Ultimate** offer monthly or annual subscriptions with 5 GB and 50 GB of MindList cloud storage respectively, save 25% on annual billing, and include a 14-day free trial. Both remove the custom sync device limit while active.
 
-Account access uses email and a password, with email verification and password reset.
+Open **Settings → MindList account** and select **Create account**. After registration, enter the 6-digit code from your email under **Verify email**. Then sign in with your email and password.
 
 If your only active plan is a gift from MindList, the account page explains that you won't be charged when it expires. For paid subscriptions, select **Manage subscription** to manage auto-renewal. On the web, **Subscriptions and billing** lists a link for each store where you have an active subscription. Cancel automatic renewals in each store before deleting your account. Dodo subscribers can also update their payment method through Dodo.
 
@@ -16,7 +16,7 @@ When you register, MindList saves the approximate country or region of your conn
 
 Under **Settings → Privacy and security**, you can turn off **Usage statistics**. The first notice explains what MindList collects and lets you turn reporting off before anything is sent. When enabled, MindList reports the app version, operating system version, and architecture. The server also records the connection’s public IP and approximate region. Administrators can view charts for daily activity and first launches, along with breakdowns by client platform, app version, and approximate region.
 
-To verify your email or reset your account password, enter the 6-digit code from your email within 5 minutes. If the email doesn’t arrive, check your spam folder before requesting a new code.
+Select **Forgot password?**, type your registered email address and select **Send code**. Type your new password twice, enter the code and select **Reset password**. Codes for email verification and password resets expire after 5 minutes. If the code is incorrect, check the latest email. If it has expired, select **Resend code**. Check your spam folder if the email hasn’t arrived.
 
 ## What you can do
 
@@ -58,11 +58,15 @@ Break a larger goal into steps and track them on a board. New projects start wit
 
 ### Notes
 
-Keep briefs, decisions, and the details behind your tasks. Set separate size limits for images and other files under Settings → Application → Image and attachment size limits. Organize notes in folders, use headings, lists, tables, images, and attachments, and export them as PDF, Word, Markdown, or HTML.
+Type the note title on the first line and the body below it. MindList saves changes automatically. Use headings, lists, tables, images, and attachments, and export notes as PDF, Word, Markdown, or HTML.
+
+Organize notes in folders or filter them by tag. Open **Filter notes by tag**, then search for and select a tag. Choose **All tags** to clear the tag filter.
 
 Export labels, reminders, and error messages use your app language. If you switch languages while deleting a task, testing a connection, or running a backup, the full error message appears in the new language. Connection test errors include the HTTP status code when available. Existing errors in the sign-in form, sync settings, project editor, and attachment size settings also switch languages. You can keep your entries without submitting the form again.
 
-If an image is too large to add to a task or collection, MindList shows the file name and size limit. When you check for updates, MindList tells you if the request timed out, you sent too many requests, or the service is unavailable.
+Set separate limits under **Settings → Application → Image and attachment size limits**. Tasks, notes and collections share the same limits. Each image can be up to 5 MB by default, and each other file up to 10 MB. You can set each limit to a whole number from 1 to 100 MB. If a file is too large, compress it or raise the relevant limit, then add it again.
+
+When you check for updates, MindList tells you if the request timed out, you sent too many requests, or the service is unavailable.
 
 MindList uses your language for the default columns of new projects and the titles of task copies. Existing titles and columns stay unchanged.
 
@@ -70,7 +74,7 @@ Edit table cells directly in notes, tasks, and collection entries. Use the table
 
 In Statistics, the completion rate is the percentage of unarchived tasks you’ve completed. The date range applies only to the task and note activity chart. Each item counts once per day, even if you created, edited and completed it that day.
 
-On desktop, notes, tasks, and collection entries share the content width setting in dialogs, fullscreen editors, and the collection workspace. The editing area is centered and limited to 800 dp by default; choose Full width in Settings to use the available space.
+On desktop, **Settings → Editor → Content width** applies to notes, tasks and collection entries in dialogs, full-screen editors and the collection workspace. The default, **Limited line width**, centers the text in a column up to 800 logical pixels wide. Choose **Full width** to use the available space.
 
 Rich text uses compact paragraph, list, and quote spacing, with consistent heading sizes and table text across notes, tasks, and collection entries. Desktop editors also share the same padding around the text.
 
@@ -80,9 +84,11 @@ To create a heading, type one to six `#` characters at the start of a line and p
 
 ### Collections
 
-Keep meeting agendas, handoff notes, reference material, and checklists together in collections. Before deleting a collection, check the total in the confirmation dialog. Deleting it removes every entry and attachment, including those hidden by search.
+Keep meeting agendas, handoff notes, reference material, and checklists together in collections. The first line of each entry is its title. Search by collection name or entry text. If a collection name matches, all its entries appear. When moving an entry, search for the destination collection by name.
 
-Switch between a collection board, a cross-collection list sorted by recent updates, and a workspace for one collection at a time. The workspace shows entries in their saved order. On wide screens, edit rich text, images, and attachments directly in the right pane; changes are saved before switching entries, collections, or views. Smaller screens use the entry editor dialog.
+Browse collections in **Collection view**. Switch to **Workspace view** to read one collection in its saved order. On wide screens, edit rich text, images, and attachments in the right pane. MindList saves changes before you switch entries, collections, or views. On smaller screens, tap an entry to edit it. If a preview opens first, tap the edit button.
+
+Before deleting a collection, check the total in the confirmation dialog. Deleting the collection permanently removes all its entries and attachments, including entries hidden by search.
 
 <img src="screenshots/collections.png" alt="MindList collections" width="760">
 
@@ -94,9 +100,15 @@ View your plans by month. The weekly report groups unarchived tasks completed th
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
-By default, MindList reminds you one hour before a task is due and again at the due time. In Settings → Deadline reminders, change the lead time or turn off either reminder independently. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running. On Android, iOS, and macOS, open Settings → Permissions to check whether MindList can send notifications and use the microphone. In Settings → Application → Voice input, choose the recognition language and model. Select “Download required models and enable” to get any missing files. The desktop New task window currently has no microphone button.
+By default, MindList reminds you one hour before a task is due and again at the due time. In Settings → Deadline reminders, change the lead time or turn off either reminder independently. On mobile, reminders can arrive while the app is closed; on Windows and Linux, MindList must be running.
 
-The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, and Portuguese. Light, dark, and several additional appearance themes are available.
+On Android, iOS and macOS, go to **Settings → Permissions** to check notification and microphone access. Select a permission marked **Not allowed** and follow the system prompts. If you see **Unknown**, check the permissions for MindList in system settings.
+
+Under **Settings → Application → Voice input**, you can choose the recognition language and download or delete speech models. This version has no recording button. Even with the models installed and voice input turned on, you can’t dictate text in MindList.
+
+The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish and Portuguese. Choose Warm Clay, Blueprint, Aqua or Ink under **Settings → Application → Theme template**. The theme button at the top of the window switches between light and dark modes.
+
+On Windows, turn on **Settings → Desktop → Keep running when the window closes**. Click the MindList icon near the clock to reopen the window. To quit, right-click the icon and choose **Quit**. To change the shortcut for minimizing or showing the window, go to **Settings → Application → Keyboard shortcuts**, click the shortcut, press the new keys together and select **Save**.
 
 The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop guides with screenshots generated from the current app in each interface language. Each chapter links back to the guide and has a topic menu. Select a screenshot to view it at full size. Open Help in the app to see the guide in your selected language.
 
@@ -177,7 +189,11 @@ The [website download section](https://mindlist.devinghub.com/#download) offers 
 
 Google Play is also coming soon. The website downloads the release confirmed in the admin dashboard from R2 and shows its notes and published history. If the package list is unavailable, use the GitHub release-page link.
 
-Use the official website or release page to download MindList. Windows, macOS and Linux show the update notes, download the matching package, verify its size and SHA256, then install and restart. The desktop app stays open if the update helper fails to start. If Windows cannot launch the new portable executable, macOS refuses to open the new app or a Linux AppImage fails during its first two seconds, MindList restores and reopens the previous version. This requires a client with the new updater. Native upgrades still need testing on all three systems.
+Download MindList from the official website or release page. To check for a new version in the app, go to **Settings → About → Check for updates**. If you turn off **Show update alerts at startup**, MindList still checks at startup and only prompts you to install required updates.
+
+On Windows, macOS and Linux, select **Download update**. MindList downloads the matching package and verifies its size and SHA256 hash. When the file is ready, select **Install and restart**. If you see **Open update link**, follow the instructions on the page that opens.
+
+The desktop app stays open if the update helper fails to start. If Windows cannot launch the new portable executable, macOS refuses to open the new app or a Linux AppImage fails during its first two seconds, MindList restores and reopens the previous version. This requires a client with the new updater. Native upgrades still need testing on all three systems.
 
 The update dashboard has three tabs: **PC + standard Android**, **App Store**, and **Google Play**. Configure store versions and notes separately, and enable them once the store release is available. Android clients with an available Play Store show the notes and open Google Play to update. Play installations keep using the store if it becomes unavailable; other Android installations use the confirmed APK release.
 
