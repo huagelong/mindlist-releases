@@ -154,6 +154,8 @@ In Special days, select the date field to open the calendar. Advance and same-da
 
 ### Connect an AI assistant
 
+Follow the [MCP setup guide for Codex, Claude Code and Cursor](https://mindlist.devinghub.com/help/mcp) to try a read-only request and choose permissions.
+
 On desktop, open Settings → AI assistant connections. Turn on Allow local connections and follow the Connection guide in MindList. Quitting MindList disconnects the assistants.
 
 By default, assistants can only read tasks and projects. All assistants share these permissions. To allow edits, first allow reading the same content. Turning off read access also turns off editing. Reconnect your assistants after any change.
