@@ -38,7 +38,9 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Inbox and All Tasks show the earliest unfinished occurrence of each series. Check it off to see the next one. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
 
-On desktop, **Select all across pages** in **Inbox**, **Today** and **All tasks** selects matching tasks on every page. In **Archive**, **Select all on this page** selects only the current page. Changing pages clears the selection.
+On desktop, **Inbox**, **Today**, **All tasks** and **Projects** show up to 20 items per page.
+
+In **Inbox**, **Today** and **All tasks**, **Select all across pages** selects matching tasks on every page. In **Archive**, **Select all on this page** selects only the current page. Changing pages clears the selection.
 
 Completing multiple tasks skips tasks that are already complete and keeps their original completion times. If an error occurs, the operation stops. Undo reopens only the tasks completed in this batch.
 
