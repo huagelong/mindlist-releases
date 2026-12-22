@@ -194,7 +194,7 @@ You can allow assistants that support MCP to do the following. They cannot delet
 - Create and edit projects or view task completion statistics.
 - Read and create notes. Before an assistant can add text to the end of a note, close the note in MindList.
 - Read or add images and file attachments in notes. Each of these four permissions is off by default. An image can replace a unique text reference in the note body without changing the rest of the note.
-- Read, create and rename collections or add entries to them.
+- Read, create and rename collections or add entries to them. Once you allow reading collections, you can separately allow assistants to move entries between collections or reorder them within a collection.
 
 Assistants cannot read private items. They may send content you allow them to read to their model provider. Never paste the access token into a chat.
 
