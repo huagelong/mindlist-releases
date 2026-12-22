@@ -32,11 +32,17 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Inbox and All Tasks show the earliest unfinished occurrence of each series. Check it off to see the next one. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
 
-In All Tasks, you can permanently delete tasks completed more than 7, 30, or 90 days ago. This includes tasks hidden by the current search or filters. Check the count before confirming. You can’t undo this action.
+On desktop, **Select all across pages** in **Inbox**, **Today** and **All tasks** selects matching tasks on every page. In **Archive**, **Select all on this page** selects only the current page. Changing pages clears the selection.
+
+In **All tasks**, choose **Delete completed tasks** and select tasks completed more than 7, 30 or 90 days ago. Check the count before confirming. It includes tasks hidden by search or filters. The tasks and their attachments will be permanently deleted. Archived tasks and linked notes will be kept. If the matching tasks change before you confirm, nothing is deleted. Choose the time range again.
 
 Permanently deleting a task also removes its attachments. Linked notes are kept. For recurring tasks, **This and following tasks** deletes unfinished occurrences and their attachments from that date onward. Completed tasks are kept.
 
-Task tag counts exclude archived tasks. Deleting a tag removes it from archived tasks too. The tasks are kept.
+Open **Tags** and choose **Task tags** or **Note tags** before creating a tag. The two types can share a name. The task editor only shows task tags, and the note editor only shows note tags.
+
+Task tag counts exclude archived tasks. Deleting a tag removes it from archived tasks too.
+
+If tag counts fail to load, select **Retry**. You can delete tags once the counts load. Deleting a tag keeps your tasks and notes. You can’t undo the deletion, and creating a tag with the same name won’t add it back to those tasks or notes.
 
 On desktop, press Shift twice to open global search. With the search field empty, you can create a task, write a note or open the calendar. Enter a keyword to find tasks, projects, collections, collection items and notes. Select a result with the up and down arrows and press Enter to open it. MindList highlights matches and scrolls to the first one. Highlights clear when you start editing or leave the content.
 
@@ -114,6 +120,10 @@ Keep meeting agendas, handoff notes, reference material, and checklists together
 
 Browse collections in **Collection view**. Switch to **Workspace view** to read one collection in its saved order. On wide screens, edit rich text, images, and attachments in the right pane. MindList saves changes before you switch entries, collections, or views. On smaller screens, tap an entry to edit it. If a preview opens first, tap the edit button.
 
+If you clear a new entry and close it, MindList removes it. You can’t save an existing entry while it’s empty. Add text, an image or a file, or close the editor and choose **Discard changes** to keep the last saved version. This won’t restore permanently deleted attachments.
+
+**Permanently delete entry** immediately deletes the entry and its attachments without asking for confirmation. You can’t undo this action.
+
 Before deleting a collection, check the total in the confirmation dialog. Deleting the collection permanently removes all its entries and attachments, including entries hidden by search.
 
 <img src="screenshots/collections.png" alt="MindList collections" width="760">
@@ -137,6 +147,10 @@ Under **Settings → Application → Voice input**, you can choose the recogniti
 The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish and Portuguese. Choose Warm Clay, Blueprint, Aqua or Ink under **Settings → Application → Theme template**. The theme button at the top of the window switches between light and dark modes.
 
 On Windows, turn on **Settings → Desktop → Keep running when the window closes**. Click the MindList icon near the clock to reopen the window. To quit, right-click the icon and choose **Quit**. To change the shortcut for minimizing or showing the window, go to **Settings → Application → Keyboard shortcuts**, click the shortcut, press the new keys together and select **Save**.
+
+To reset one shortcut, click the reset icon at the end of its row, or select **Use default keys** and then **Save** in the editor. If the default keys conflict with another action, change the shortcut for the action named in the message first.
+
+If your shortcuts won’t load, select **Retry**. If MindList can’t read the saved format, you can select **Reset all shortcuts**. Confirming clears all custom shortcuts and leaves other settings unchanged.
 
 By default, press G and then F within one second to open the focus timer. Press G and then M to open the media library. Keyboard shortcut help shows your current keys.
 
