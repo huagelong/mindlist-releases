@@ -156,6 +156,8 @@ On mobile, tap tabs or swipe left and right to switch between Today and Calendar
 
 ### Calendar
 
+Open **Holidays** in the calendar toolbar to search for and select one region. Tap a date on mobile or hover over it on desktop for details. For mainland China, Hong Kong, Macao and Taiwan, you can toggle lunar dates, solar terms and traditional festivals separately. These settings stay on this device. Holidays and make-up workdays leave tasks and reminders unchanged.
+
 On your phone, tap Month view below the calendar to show one week. Use the arrows to move back or forward a week. Tap Week view to return to the full month.
 
 The weekly report groups unarchived tasks completed this Monday through Sunday by project. Selecting another date keeps the report on the current week. The report replaces task titles in locked projects with “Private task”. Project names and completion dates remain visible.
