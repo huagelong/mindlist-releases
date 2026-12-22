@@ -46,9 +46,13 @@ If tag counts fail to load, select **Retry**. You can delete tags once the count
 
 On desktop, press Shift twice to open global search. With the search field empty, you can create a task, write a note or open the calendar. Enter a keyword to find tasks, projects, collections, collection items and notes. Select a result with the up and down arrows and press Enter to open it. MindList highlights matches and scrolls to the first one. Highlights clear when you start editing or leave the content.
 
-Global search shows up to 100 results for the selected category. Choose All to include other categories or use a more specific keyword to narrow the list. The search field on each page filters only the current list.
+Global search shows the first 100 results in the selected category. If you only see tasks under All, switch to Projects or Notes to see matches there. Look for archived tasks and projects in Archive. The search field on each page filters only the current list.
 
 To find archived tasks or projects, open Archive. Search Tasks by task title or project name. Search Projects by name or description.
+
+Task searches skip tasks in locked projects. You can find a locked project by name, but its description is excluded from search.
+
+Restoring a project leaves its archived tasks in Archive under Tasks. Restore those tasks separately.
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
 
@@ -64,11 +68,11 @@ Select the due date in the task editor to set the date and time together. Enter 
 
 ### Projects
 
-Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. Dragging a task into a done column marks it as complete. Turning an existing column into a done column leaves the tasks already in it unchanged.
+Break a larger goal into steps and track them on a board. New projects start with To Do, In Progress, and Done columns. Drag tasks between columns or reorder the columns. Creating a task in a done column or moving it there marks it as complete. Moving a completed task to a regular column marks it as incomplete. Changing the **Done column** setting leaves existing tasks unchanged.
 
 In Manage board columns, choose where to move the tasks before deleting a column. MindList moves every task in the column, including archived tasks and those hidden by filters, then permanently deletes the original column. Tasks keep their completion and archive status.
 
-Open Archive to restore archived projects and tasks or delete them permanently. Archiving a project leaves its tasks in their current lists. Permanently deleting a project removes all its tasks, including archived ones, and their attachments. Linked notes are kept.
+Open Archive to restore archived projects and tasks or delete them permanently. Archiving a project leaves its tasks in their current lists. While the project is archived, MindList won’t generate new occurrences of its recurring tasks. Permanently deleting a project removes all its tasks, including archived ones, and their attachments. Linked notes are kept.
 
 <img src="screenshots/board.png" alt="MindList project board" width="760">
 
@@ -93,6 +97,8 @@ MindList uses your language for the default columns of new projects and the titl
 Edit table cells directly in notes, tasks, and collection entries. Use the table controls to insert or delete rows and columns or fit column widths to the content.
 
 The media library offers grid and list views. In **Media library**, search by file name or source title, or filter by task, note or collection entry. Locked private attachments stay out of search results. Clear the search field, select **Unlock to view** and search again.
+
+Clearing the search field keeps your filters. To also reset the file type and source, select “Clear search and filters”.
 
 Select an image to preview it. Selecting another file opens it in the default app on desktop or brings up the save dialog on mobile. Choose **Save a copy** to keep a separate file.
 
@@ -140,6 +146,8 @@ Reminders apply to unfinished tasks with a deadline. Archived tasks are excluded
 
 In Settings → Deadline reminders, choose how early to be reminded. On mobile, scheduled reminders can appear while the app is closed. If you miss a reminder, check that your system allows notifications from MindList. On Windows and Linux, keep MindList running.
 
+Turning off deadline reminders in MindList leaves focus timer and special day alerts unchanged. Turning off MindList notifications in your system settings blocks all three types of notifications.
+
 On Android, iOS and macOS, go to **Settings → Permissions** to check notification and microphone access. Select a permission marked **Not allowed** and follow the system prompts. If you see **Unknown**, check the permissions for MindList in system settings.
 
 Under **Settings → Application → Voice input**, you can choose the recognition language and download or delete speech models. This version has no recording button. Even with the models installed and voice input turned on, you can’t dictate text in MindList.
@@ -160,9 +168,9 @@ The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop 
 
 ### Focus timer
 
-Start a 25-minute pomodoro or count up from zero. Link a task if you want to track what you worked on, then review your focus time and completed pomodoros. In Timer settings, choose how long to focus and rest, how many pomodoros to complete before a long break and how many to aim for each day. You can also turn on alerts for the end of each focus session or break. Clearing focus history resets your totals and keeps the linked tasks.
+Start a 25-minute pomodoro or count up from zero. You can link a task to the timer. Only full pomodoros count toward your goal. Ending early or using Count up adds only to your focus time. Focus history shows the 30 most recent sessions. Older sessions still count toward your totals. In Timer settings, choose how long to focus and rest, how many pomodoros to complete before a long break and how many to aim for each day. You can also turn on alerts for the end of each focus session or break. Clearing focus history permanently deletes all sessions and resets your totals. Linked tasks are kept.
 
-In Special days, select the date field to open the calendar. Advance and same-day reminders are scheduled for 9 AM local time. Set the number of days to 0 to turn off advance reminders. You can turn same-day reminders on or off separately.
+In Special days, select the date field to open the calendar. Advance and same-day reminders are scheduled for 9 AM local time. The advance reminder shows the date of the upcoming event. Set the number of days to 0 to turn off advance reminders. You can turn same-day reminders on or off separately.
 
 <img src="screenshots/focus-en.png" alt="MindList focus timer" width="760">
 
