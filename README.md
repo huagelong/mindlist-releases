@@ -44,7 +44,7 @@ Task tag counts exclude archived tasks. Deleting a tag removes it from archived 
 
 If tag counts fail to load, select **Retry**. You can delete tags once the counts load. Deleting a tag keeps your tasks and notes. You can’t undo the deletion, and creating a tag with the same name won’t add it back to those tasks or notes.
 
-On desktop, press Shift twice to open global search. With the search field empty, you can create a task, write a note or open the calendar. Enter a keyword to find tasks, projects, collections, collection items and notes. Select a result with the up and down arrows and press Enter to open it. MindList highlights matches and scrolls to the first one. Highlights clear when you start editing or leave the content.
+On desktop, press Shift twice to open global search. With the search field empty, you can create a task, write a note or open the calendar. Enter a keyword to find tasks, projects, collections, collection items and notes. Press Tab for the next category or Shift+Tab for the previous one. Select a result with the up and down arrows and press Enter to open it. MindList highlights matches and scrolls to the first one. Highlights clear when you start editing or leave the content.
 
 Global search shows the first 100 results in the selected category. If you only see tasks under All, switch to Projects or Notes to see matches there. Look for archived tasks and projects in Archive. The search field on each page filters only the current list.
 
