@@ -40,6 +40,8 @@ Capture tasks as they come up, set priorities and due dates, and see today's and
 
 On desktop, **Select all across pages** in **Inbox**, **Today** and **All tasks** selects matching tasks on every page. In **Archive**, **Select all on this page** selects only the current page. Changing pages clears the selection.
 
+Completing multiple tasks skips tasks that are already complete and keeps their original completion times. If an error occurs, the operation stops. Undo reopens only the tasks completed in this batch.
+
 In **All tasks**, choose **Delete completed tasks** and select tasks completed more than 7, 30 or 90 days ago. Check the count before confirming. It includes tasks hidden by search or filters. The tasks and their attachments will be permanently deleted. Archived tasks and linked notes will be kept. If the matching tasks change before you confirm, nothing is deleted. Choose the time range again.
 
 Permanently deleting a task also removes its attachments. Linked notes are kept. For recurring tasks, **This and following tasks** deletes unfinished occurrences and their attachments from that date onward. Completed tasks are kept.
@@ -58,7 +60,9 @@ To find archived tasks or projects, open Archive. Search Tasks by task title or 
 
 Task searches skip tasks in locked projects. You can find a locked project by name, but its description is excluded from search.
 
-Restoring a project leaves its archived tasks in Archive under Tasks. Restore those tasks separately.
+Restoring this task leaves its project unchanged. Restoring a project leaves its archived tasks in Archive under Tasks. Restore those tasks separately.
+
+If an item can’t be restored, the batch stops. Items already restored stay restored. The rest remain in Archive.
 
 On Windows and Linux, the + button for new tasks has a light theme-colored background and rounded corners. It sits just before Search in the window title bar and remains available when the sidebar is hidden. On macOS, it stays at the top of the sidebar. You can also use the new-task shortcut (Ctrl+N by default) or the New task button in an empty inbox. The desktop inbox keeps search, filters, and bulk actions above the list, without a separate quick-create bar. Android and iOS keep their existing creation controls.
 
@@ -86,11 +90,15 @@ Open Archive to restore archived projects and tasks or delete them permanently. 
 
 Type the note title on the first line and the body below it. MindList saves changes automatically. Use headings, lists, tables, images, and attachments, and export notes as PDF, Word, Markdown, or HTML.
 
+Deleting multiple notes stops at the first error. Deleted notes and their attachments can’t be recovered. The remaining notes stay in the list.
+
 MindList does not encrypt exported notes. Anyone with the file can open it. MindList includes local images from the note. Save other attachments separately. Markdown keeps links to online images. PDF, HTML and Word files show a message in place of each online image.
 
 On desktop, drop .md or .markdown files onto the notes list to create one note per file. If only some files import successfully, check the file named in the message. Retry only the failed files to avoid duplicate notes.
 
 Organize notes in folders or filter them by tag. Open **Filter notes by tag**, then search for and select a tag. Choose **All tags** to clear the tag filter.
+
+To move a subfolder out of its parent, choose “Move folder” and then “Top level”. Its notes and subfolders move with it. To take a single note out of its folder, choose “Move to folder” from the note menu and select “Unfiled”.
 
 Export labels, reminders, and error messages use your app language. If you switch languages while deleting a task, testing a connection, or running a backup, the full error message appears in the new language. Connection test errors include the HTTP status code when available. Existing errors in the sign-in form, sync settings, project editor, and attachment size settings also switch languages. You can keep your entries without submitting the form again.
 
@@ -116,6 +124,8 @@ Check the file name before deleting a saved attachment from a task or collection
 
 In Statistics, the completion rate is the percentage of unarchived tasks you’ve completed. One chart shows how many tasks you completed each day for the last 14 days. Another adds up completed tasks for each day of the week over the last 90 days, including weekends.
 
+Project progress excludes archived projects. Their unarchived tasks still count toward the task total.
+
 Changing the date range affects only the task and note activity chart. It uses the creation date, the last edit date and, for tasks, the completion date. Each item counts once per day.
 
 On desktop, **Settings → Editor → Content width** applies to notes, tasks and collection entries in dialogs, full-screen editors and the collection workspace. The default, **Limited line width**, centers the text in a column up to 800 logical pixels wide. Choose **Full width** to use the available space.
@@ -134,7 +144,7 @@ Browse collections in **Collection view**. Switch to **Workspace view** to read 
 
 If you clear a new entry and close it, MindList removes it. You can’t save an existing entry while it’s empty. Add text, an image or a file, or close the editor and choose **Discard changes** to keep the last saved version. This won’t restore permanently deleted attachments.
 
-**Permanently delete entry** immediately deletes the entry and its attachments without asking for confirmation. You can’t undo this action.
+**Permanently delete entry and attachments** takes effect immediately, without confirmation. You can’t undo this action.
 
 Before deleting a collection, check the total in the confirmation dialog. Deleting the collection permanently removes all its entries and attachments, including entries hidden by search.
 
@@ -144,7 +154,11 @@ On mobile, tap tabs or swipe left and right to switch between Today and Calendar
 
 ### Calendar
 
-View your plans by month. The weekly report groups unarchived tasks completed this Monday through Sunday by project. Selecting another date keeps the report on the current week. MindList creates recurring tasks for a rolling 30-day period starting today. Edit or check off each occurrence separately. A gray repeat icon marks a read-only preview. You can stop repeating a task and keep the occurrences already created.
+On your phone, tap Month view below the calendar to show one week. Use the arrows to move back or forward a week. Tap Week view to return to the full month.
+
+The weekly report groups unarchived tasks completed this Monday through Sunday by project. Selecting another date keeps the report on the current week. The report replaces task titles in locked projects with “Private task”. Project names and completion dates remain visible.
+
+MindList creates recurring tasks for a rolling 30-day period starting today. Edit or check off each occurrence separately. A gray repeat icon marks a read-only preview. You can stop repeating a task and keep the occurrences already created.
 
 <img src="screenshots/calendar.png" alt="MindList calendar" width="760">
 
@@ -175,6 +189,8 @@ The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop 
 ### Focus timer
 
 Start a 25-minute pomodoro or count up from zero. You can link a task to the timer. Only full pomodoros count toward your goal. Ending early or using Count up adds only to your focus time. Focus history shows the 30 most recent sessions. Older sessions still count toward your totals. In Timer settings, choose how long to focus and rest, how many pomodoros to complete before a long break and how many to aim for each day. You can also turn on alerts for the end of each focus session or break. Clearing focus history permanently deletes all sessions and resets your totals. Linked tasks are kept.
+
+You can link an incomplete, unarchived task. Deleting it keeps the timer running and preserves past sessions. You can choose another task before starting the next session.
 
 In Special days, select the date field to open the calendar. Advance and same-day reminders are scheduled for 9 AM local time. The advance reminder shows the date of the upcoming event. Set the number of days to 0 to turn off advance reminders. You can turn same-day reminders on or off separately.
 
@@ -259,7 +275,11 @@ On Windows, macOS, and Linux, choose an empty local folder under Settings → Da
 
   Select **Choose backup file** and open a `.mindlist` file. Enter the encryption password used to create it. Check the backup date, time and item counts before selecting **Import**.
 
+  The import preview also shows the number of collections, collection entries and attachments.
+
   To restore a backup from this device, check its date and time under **Local backups**, select **Restore** and enter the encryption password used to create it.
+
+  Local backup types appear in the current app language. If a backup file is missing, check whether it was moved or deleted. If it is damaged or has been modified, use another backup.
 
   Before importing or restoring, MindList automatically backs up your data using this device’s current encryption password. It then replaces the data on this device with the selected backup. To get your previous data back, restore the automatic backup under **Local backups**.
 
@@ -280,6 +300,7 @@ On Windows, macOS, and Linux, choose an empty local folder under Settings → Da
 
   Changes apply the next time you unlock. To lock all private content immediately, select “Lock now” or quit MindList.
 - **Voice recordings are temporary.** Audio used for recognition is not saved or uploaded. Runtime logs stay on your device and are not sent automatically.
+- **Debug mode** controls runtime logging. Sync logs are recorded even when it is off. Up to 5,000 runtime log entries from the last 7 days are kept. Clear the two logs separately. Clearing sync logs leaves any sync events already recorded in runtime logs.
 
 ## Download
 
