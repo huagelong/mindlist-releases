@@ -38,7 +38,9 @@ On desktop, right-click tasks, notes, folders, note tabs, or collection entries 
 
 Capture tasks as they come up, set priorities and due dates, and see today's and overdue work together. Repeat a task daily, weekly, monthly, or yearly. You can pick several weekdays and set an end date. Inbox and All Tasks show the earliest unfinished occurrence of each series. Check it off to see the next one. Friday's reminder still runs even if you haven't checked off Tuesday's task. Search your tasks or filter them by project, tag, priority, and date.
 
-On desktop, **Select all across pages** in **Inbox**, **Today** and **All tasks** selects matching tasks on every page. In **Archive**, **Select all on this page** selects only the current page. Changing pages clears the selection.
+On desktop, **Inbox**, **Today**, **All tasks** and **Projects** show up to 20 items per page.
+
+In **Inbox**, **Today** and **All tasks**, **Select all across pages** selects matching tasks on every page. In **Archive**, **Select all on this page** selects only the current page. Changing pages clears the selection.
 
 Completing multiple tasks skips tasks that are already complete and keeps their original completion times. If an error occurs, the operation stops. Undo reopens only the tasks completed in this batch.
 
@@ -154,6 +156,8 @@ On mobile, tap tabs or swipe left and right to switch between Today and Calendar
 
 ### Calendar
 
+Open **Holidays** in the calendar toolbar to search for and select one region. Tap a date on mobile or hover over it on desktop for details. For mainland China, Hong Kong, Macao and Taiwan, you can toggle lunar dates, solar terms and traditional festivals separately. These settings stay on this device. Holidays and make-up workdays leave tasks and reminders unchanged.
+
 On your phone, tap Month view below the calendar to show one week. Use the arrows to move back or forward a week. Tap Week view to return to the full month.
 
 The weekly report groups unarchived tasks completed this Monday through Sunday by project. Selecting another date keeps the report on the current week. The report replaces task titles in locked projects with “Private task”. Project names and completion dates remain visible.
@@ -227,7 +231,7 @@ Tasks, notes, attachments, and collections are stored on your current device. Wi
 - **Official cloud storage.** To view subscription options, open **MindList account** from sync settings. Sign up with an email address and choose Pro (5 GB) or Ultimate (50 GB), billed monthly or annually with a 14-day free trial. See the [MindList website](https://mindlist.devinghub.com/#pricing) for web pricing. Checkout shows the final price. Subscribe through the in-app payment page on desktop or the respective app store on mobile when available. In the web dashboard, open **Subscriptions and billing** to find the payment portal or purchase history for your channel. Where Dodo billing is enabled, subscribers can switch between 5 GB and 50 GB or upgrade from monthly to annual on the account page. The updated account page shows the subscription status, why a change is blocked, and what to do next. Check again requests a fresh plan preview. Subscriptions scheduled to end can change plans while paid time remains and will keep automatic renewal off. An active subscription removes the device limit for custom sync. If you already use official sync and your account has no active subscription, sync settings shows **Paused**. You can configure custom sync from the same page. Automatic sync checks for changes when the app opens and at the interval you set.
 - **Your own cloud storage.** Connect AWS S3, Cloudflare R2, Alibaba Cloud OSS, Tencent Cloud COS, or another S3-compatible service. Enter your connection details and select **Test connection**. MindList checks that it can list, upload, download and delete files. It also checks the downloaded content and verifies overwrite protection. When the test passes, select **Save configuration**. After each save, select **Enable** next to your storage settings to turn on custom sync. Select **Pause** to stop syncing without losing your storage settings or schedule. Select **Edit configuration** to change them. The Free plan supports two devices per space. Your storage provider may charge for storage. Buy Plus once to remove the custom sync device limit permanently. Official cloud storage is sold separately. See the [MindList website](https://mindlist.devinghub.com/#pricing) for the web price. On desktop, accounts with an active subscription or a one-time purchase show My plan, which opens the account dashboard without another sign-in. Accounts without either show View purchase options, which opens the web plan page. The card highlights your current plan and groups the plan and subscription controls, with an explanation of where to manage payments and renewals. The app writes files directly to your provider.
 
-To stop syncing temporarily, select **Pause** on that device. It stays linked. If you unbind it, its projects, tasks and notes stay on the device, but it can’t rejoin this space automatically.
+To stop syncing temporarily, select **Pause** on that device. It stays linked. Unbinding preserves its projects, tasks and notes. Devices with unlimited device access automatically rejoin the next time they sync, even when official sync is disabled.
 
 To unbind a device, open **Settings → Sync → Sync devices** on another device linked to the same space. Select **Unbind** next to the device you want to remove and check its name and ID before confirming. Clearing custom sync settings removes saved connection details and access keys from this device and keeps existing device links.
 
