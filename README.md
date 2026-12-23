@@ -174,7 +174,7 @@ Turning off deadline reminders in MindList leaves focus timer and special day al
 
 On Android, iOS and macOS, go to **Settings → Permissions** to check notification and microphone access. Select a permission marked **Not allowed** and follow the system prompts. If you see **Unknown**, check the permissions for MindList in system settings.
 
-Under **Settings → Application → Voice input**, you can choose the recognition language and download or delete speech models. This version has no recording button. Even with the models installed and voice input turned on, you can’t dictate text in MindList.
+Under **Settings → Application → Voice input**, you can choose the recognition language and download or delete speech models. Once the required models are installed and voice input is turned on, a microphone button appears in Inbox quick add and in the task, note and collection editors for on-device speech-to-text. Select Cancel to stop recording while keeping already recognized text. Only one editor can record at a time.
 
 The interface supports Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish and Portuguese. Choose Warm Clay, Blueprint, Aqua or Ink under **Settings → Application → Theme template**. The theme button at the top of the window switches between light and dark modes.
 
