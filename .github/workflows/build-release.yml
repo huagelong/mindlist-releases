@@ -427,6 +427,7 @@ jobs:
           releaseFiles: build/play-production/mindlist-play-${{ needs.verify.outputs.build_number }}.aab
           tracks: ${{ inputs.play_track }}
           status: draft
+          changesNotSentForReview: true
 
   windows:
     if: ${{ !inputs.play_only && inputs.resume_build_number == '' }}
