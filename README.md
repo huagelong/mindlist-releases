@@ -186,6 +186,8 @@ If your shortcuts won’t load, select **Retry**. If MindList can’t read the s
 
 By default, press G and then F within one second to open the focus timer. Press G and then M to open the media library. Keyboard shortcut help shows your current keys.
 
+On Windows and Linux, press Ctrl+Alt+B to show or hide the sidebar. Press Ctrl+Shift+Alt+B to switch between icons and the full menu. If the sidebar is hidden, this opens the full menu. On macOS, use ⌘⇧⌥B to expand or collapse the sidebar. You can change these shortcuts under Settings → Application → Keyboard shortcuts → Navigation shortcuts.
+
 In Inbox, Today and All tasks, the default Ctrl+A shortcut (⌘A on Mac) selects all tasks that match the current filters across all pages. Press it again to clear the selection. Exported .mindlist backups include your custom shortcuts.
 
 The [help center](https://mindlist.devinghub.com/help) has step-by-step desktop guides with screenshots generated from the current app in each interface language. Each chapter links back to the guide and has a topic menu. Select a screenshot to view it at full size. Open Help in the app to see the guide in your selected language.
